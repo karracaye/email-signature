@@ -237,7 +237,15 @@
         </div>
         <div class="field">
           <label for="f-li2-url">LinkedIn 2 URL</label>
-          <input id="f-li2-url" type="text" value="https://www.linkedin.com/company/agileap" />
+          <input id="f-li2-url" type="text" value="https://www.linkedin.com/company/agileap-finance-automation/" />
+        </div>
+        <div class="field">
+          <label for="f-li3-label">LinkedIn 3 Label</label>
+          <input id="f-li3-label" type="text" value="Kanta" />
+        </div>
+        <div class="field">
+          <label for="f-li3-url">LinkedIn 3 URL</label>
+          <input id="f-li3-url" type="text" value="https://www.linkedin.com/company/kanta-ai/" />
         </div>
         <div class="field">
           <label for="f-banner-style">Banner Style</label>
@@ -349,6 +357,14 @@
       return "tel:" + String(phone || "").replace(/[^+\d]/g, "");
     }
 
+    function renderLinkedinLinks(f, sepColor = "#CFC5DF", pad = 5) {
+      const items = [];
+      if (f.li1Label) items.push(`<a href="${f.li1Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li1Label}</a>`);
+      if (f.li2Label) items.push(`<a href="${f.li2Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li2Label}</a>`);
+      if (f.li3Label) items.push(`<a href="${f.li3Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li3Label}</a>`);
+      return items.join(`<span style="color: ${sepColor}; padding: 0 ${pad}px;">&middot;</span>`);
+    }
+
     function bannerImgRow(f, topPad, overrideStyle) {
       if (!f.showBanner) return "";
       const style = overrideStyle || f.bannerStyle;
@@ -383,12 +399,10 @@
     // NEW OPTION 1: Bold Purple Header Card (High-Impact Luxury Corporate)
     function buildBoldHeader(f) {
       const signoff = f.showSignoff ? `<tr><td style="padding-bottom: 14px; font-family: Calibri, &apos;Segoe UI&apos;, Arial, Helvetica, sans-serif; font-size: 13.5px; color: #1A1721;">Thank you!</td></tr>` : "";
-      const liLinks = (f.li1Label || f.li2Label) ? `<tr>
+      const liLinks = (f.li1Label || f.li2Label || f.li3Label) ? `<tr>
         <td width="19" valign="middle" style="padding: 5px 0 0 0;"><img src="${ASSETS.linkedinPurple}" alt="LinkedIn" width="13" height="13" style="display: block; border: 0;" /></td>
-        <td valign="middle" style="padding: 5px 0 0 6px; font-size: 11.5px; line-height: 16px;">
-          ${f.li1Label ? `<a href="${f.li1Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li1Label}</a>` : ""}
-          ${f.li1Label && f.li2Label ? `<span style="color: #D2C7E2; padding: 0 5px;">&middot;</span>` : ""}
-          ${f.li2Label ? `<a href="${f.li2Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li2Label}</a>` : ""}
+        <td valign="middle" style="padding: 5px 0 0 6px; font-size: 11.5px; line-height: 16px; white-space: nowrap;">
+          ${renderLinkedinLinks(f, "#D2C7E2", 5)}
         </td>
       </tr>` : "";
 
@@ -456,17 +470,17 @@
                                 </tr>
                               </table>
                             </td>
-                            <td valign="bottom" align="right" width="66" style="width: 66px; text-align: right; vertical-align: bottom;">
+                            <td valign="bottom" align="right" width="68" style="width: 68px; text-align: right; vertical-align: bottom;">
                               <table cellpadding="0" cellspacing="0" border="0" align="right" style="border-collapse: collapse;">
                                 <tr>
                                   <td valign="middle" style="padding-right: 8px;">
-                                    <a href="https://activants.com" target="_blank" style="text-decoration: none;">
-                                      <img src="${ASSETS.agileap}" alt="AgileAP" width="24" height="24" style="display: block; border: 0;" />
+                                    <a href="${f.li2Url || "https://www.linkedin.com/company/agileap-finance-automation/"}" target="_blank" style="text-decoration: none;">
+                                      <img src="${ASSETS.agileap}" alt="AgileAP" width="27" height="27" style="display: block; border: 0;" />
                                     </a>
                                   </td>
                                   <td valign="middle">
-                                    <a href="https://activants.com" target="_blank" style="text-decoration: none;">
-                                      <img src="${ASSETS.partnerK}" alt="Partner" width="24" height="23" style="display: block; border: 0;" />
+                                    <a href="${f.li3Url || "https://www.linkedin.com/company/kanta-ai/"}" target="_blank" style="text-decoration: none;">
+                                      <img src="${ASSETS.partnerK}" alt="Kanta" width="23" height="22" style="display: block; border: 0;" />
                                     </a>
                                   </td>
                                 </tr>
@@ -515,17 +529,17 @@
                               <span style="color: #CFC4E0; padding: 0 8px; font-size: 13px;">|</span>
                               <span style="font-size: 12.5px; font-weight: 600; color: #673091;">${f.title}</span>
                             </td>
-                            <td valign="middle" align="right" width="52" style="width: 52px; text-align: right;">
+                            <td valign="middle" align="right" width="56" style="width: 56px; text-align: right;">
                               <table cellpadding="0" cellspacing="0" border="0" align="right" style="border-collapse: collapse;">
                                 <tr>
                                   <td valign="middle" style="padding-right: 7px;">
-                                    <a href="https://activants.com" target="_blank" style="text-decoration: none;">
-                                      <img src="${ASSETS.agileap}" alt="AgileAP" width="20" height="20" style="display: block; border: 0;" />
+                                    <a href="${f.li2Url || "https://www.linkedin.com/company/agileap-finance-automation/"}" target="_blank" style="text-decoration: none;">
+                                      <img src="${ASSETS.agileap}" alt="AgileAP" width="23" height="23" style="display: block; border: 0;" />
                                     </a>
                                   </td>
                                   <td valign="middle">
-                                    <a href="https://activants.com" target="_blank" style="text-decoration: none;">
-                                      <img src="${ASSETS.partnerK}" alt="Partner" width="20" height="19" style="display: block; border: 0;" />
+                                    <a href="${f.li3Url || "https://www.linkedin.com/company/kanta-ai/"}" target="_blank" style="text-decoration: none;">
+                                      <img src="${ASSETS.partnerK}" alt="Kanta" width="19" height="19" style="display: block; border: 0;" />
                                     </a>
                                   </td>
                                 </tr>
@@ -544,11 +558,9 @@
                             <td valign="middle" style="padding-right: 12px; font-size: 11.5px; white-space: nowrap;"><a href="mailto:${f.email}" style="color: #3D3849; text-decoration: none;">${f.email}</a></td>
                             <td valign="middle" style="padding-right: 5px;"><img src="${ASSETS.phone}" alt="Phone" width="12" height="12" style="display: block; border: 0;" /></td>
                             <td valign="middle" style="padding-right: 12px; font-size: 11.5px; white-space: nowrap;"><a href="${telHref(f.phone)}" style="color: #3D3849; text-decoration: none;">${f.phone}</a></td>
-                            ${(f.li1Label || f.li2Label) ? `<td valign="middle" style="padding-right: 5px;"><img src="${ASSETS.linkedinPurple}" alt="LinkedIn" width="12" height="12" style="display: block; border: 0;" /></td>
+                            ${(f.li1Label || f.li2Label || f.li3Label) ? `<td valign="middle" style="padding-right: 5px;"><img src="${ASSETS.linkedinPurple}" alt="LinkedIn" width="12" height="12" style="display: block; border: 0;" /></td>
                             <td valign="middle" style="font-size: 11.5px; white-space: nowrap;">
-                              ${f.li1Label ? `<a href="${f.li1Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li1Label}</a>` : ""}
-                              ${f.li1Label && f.li2Label ? `<span style="color: #CFC4E0; padding: 0 4px;">&middot;</span>` : ""}
-                              ${f.li2Label ? `<a href="${f.li2Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li2Label}</a>` : ""}
+                              ${renderLinkedinLinks(f, "#CFC4E0", 4)}
                             </td>` : ""}
                           </tr>
                         </table>
@@ -600,13 +612,13 @@
                         <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
                           <tr>
                             <td valign="middle" style="padding-right: 10px;">
-                              <a href="https://activants.com" target="_blank" style="text-decoration: none;">
-                                <img src="${ASSETS.agileap}" alt="AgileAP" width="22" height="22" style="display: block; border: 0;" />
+                              <a href="${f.li2Url || "https://www.linkedin.com/company/agileap-finance-automation/"}" target="_blank" style="text-decoration: none;">
+                                <img src="${ASSETS.agileap}" alt="AgileAP" width="25" height="25" style="display: block; border: 0;" />
                               </a>
                             </td>
                             <td valign="middle">
-                              <a href="https://activants.com" target="_blank" style="text-decoration: none;">
-                                <img src="${ASSETS.partnerK}" alt="Partner" width="22" height="21" style="display: block; border: 0;" />
+                              <a href="${f.li3Url || "https://www.linkedin.com/company/kanta-ai/"}" target="_blank" style="text-decoration: none;">
+                                <img src="${ASSETS.partnerK}" alt="Kanta" width="21" height="20" style="display: block; border: 0;" />
                               </a>
                             </td>
                           </tr>
@@ -617,9 +629,8 @@
                       <td>
                         <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
                           <tr>
-                            ${f.li1Label ? `<td valign="middle" style="padding-right: 4px;"><a href="${f.li1Url}" target="_blank" style="text-decoration: none;"><img src="${ASSETS.linkedinPurple}" alt="LinkedIn" width="13" height="13" style="display: block; border: 0;" /></a></td>
-                            <td valign="middle" style="padding-right: 8px; font-size: 11px;"><a href="${f.li1Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li1Label}</a></td>` : ""}
-                            ${f.li2Label ? `<td valign="middle" style="font-size: 11px;"><span style="color: #CFC3E0; padding-right: 6px;">&middot;</span><a href="${f.li2Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li2Label}</a></td>` : ""}
+                            ${(f.li1Label || f.li2Label || f.li3Label) ? `<td valign="middle" style="padding-right: 5px;"><img src="${ASSETS.linkedinPurple}" alt="LinkedIn" width="13" height="13" style="display: block; border: 0;" /></td>
+                            <td valign="middle" style="font-size: 11px; line-height: 15px; white-space: nowrap;">${renderLinkedinLinks(f, "#CFC3E0", 4)}</td>` : ""}
                           </tr>
                         </table>
                       </td>
@@ -689,12 +700,10 @@
 
     function buildMinimalist(f) {
       const signoff = f.showSignoff ? `<tr><td style="padding-bottom: 14px; font-size: 13.5px; color: #1A1721;">Thank you!</td></tr>` : "";
-      const liCell = (f.li1Label || f.li2Label) ? `<tr>
+      const liCell = (f.li1Label || f.li2Label || f.li3Label) ? `<tr>
         <td width="19" valign="middle" style="width: 19px; padding: 6px 0 2px 0;"><img src="${ASSETS.linkedinPurple}" alt="LinkedIn" width="13" height="13" style="display: block; border: 0;" /></td>
-        <td valign="middle" style="padding: 6px 0 2px 6px; font-size: 11.5px; line-height: 16px;">
-          ${f.li1Label ? `<a href="${f.li1Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li1Label}</a>` : ""}
-          ${f.li1Label && f.li2Label ? `<span style="color: #CFC5DF; padding: 0 5px;">&middot;</span>` : ""}
-          ${f.li2Label ? `<a href="${f.li2Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li2Label}</a>` : ""}
+        <td valign="middle" style="padding: 6px 0 2px 6px; font-size: 11.5px; line-height: 16px; white-space: nowrap;">
+          ${renderLinkedinLinks(f, "#CFC5DF", 5)}
         </td>
       </tr>` : "";
 
@@ -713,8 +722,8 @@
                     <tr>
                       <td valign="middle" style="padding-right: 12px;"><a href="https://activants.com" target="_blank"><img src="${ASSETS.activantsFull}" alt="Activants" width="134" height="22" style="display: block; border: 0;" /></a></td>
                       <td valign="middle" width="1" bgcolor="#E4DCF0" style="width: 1px; background-color: #E4DCF0; font-size: 1px; line-height: 20px;">&nbsp;</td>
-                      <td valign="middle" style="padding-left: 12px; padding-right: 8px;"><a href="https://activants.com" target="_blank"><img src="${ASSETS.agileap}" alt="AgileAP" width="22" height="22" style="display: block; border: 0;" /></a></td>
-                      <td valign="middle"><a href="https://activants.com" target="_blank"><img src="${ASSETS.partnerK}" alt="Partner" width="22" height="21" style="display: block; border: 0;" /></a></td>
+                      <td valign="middle" style="padding-left: 12px; padding-right: 8px;"><a href="${f.li2Url || "https://www.linkedin.com/company/agileap-finance-automation/"}" target="_blank"><img src="${ASSETS.agileap}" alt="AgileAP" width="25" height="25" style="display: block; border: 0;" /></a></td>
+                      <td valign="middle"><a href="${f.li3Url || "https://www.linkedin.com/company/kanta-ai/"}" target="_blank"><img src="${ASSETS.partnerK}" alt="Kanta" width="21" height="20" style="display: block; border: 0;" /></a></td>
                     </tr>
                   </table>
                 </td>
@@ -774,11 +783,10 @@
 
     function buildExecutive(f) {
       const signoff = f.showSignoff ? `<tr><td style="padding-bottom: 14px; font-size: 13.5px; color: #1A1721;">Thank you!</td></tr>` : "";
-      const liHtml = `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;"><tr>
-        ${f.li1Label ? `<td valign="middle" style="padding-right: 5px;"><a href="${f.li1Url}" target="_blank"><img src="${ASSETS.linkedinPurple}" alt="LinkedIn" width="14" height="14" style="display: block; border: 0;" /></a></td><td valign="middle" style="padding-right: 10px; font-size: 11.5px;"><a href="${f.li1Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li1Label}</a></td>` : ""}
-        ${f.li1Label && f.li2Label ? `<td valign="middle" style="padding-right: 10px; color: #D5CBE3; font-size: 11px;">|</td>` : ""}
-        ${f.li2Label ? `<td valign="middle" style="padding-right: 5px;"><a href="${f.li2Url}" target="_blank"><img src="${ASSETS.linkedinPurple}" alt="LinkedIn" width="14" height="14" style="display: block; border: 0;" /></a></td><td valign="middle" style="font-size: 11.5px;"><a href="${f.li2Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li2Label}</a></td>` : ""}
-      </tr></table>`;
+      const liHtml = (f.li1Label || f.li2Label || f.li3Label) ? `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;"><tr>
+        <td valign="middle" style="padding-right: 6px;"><img src="${ASSETS.linkedinPurple}" alt="LinkedIn" width="14" height="14" style="display: block; border: 0;" /></td>
+        <td valign="middle" style="font-size: 11.5px; line-height: 16px; white-space: nowrap;">${renderLinkedinLinks(f, "#D5CBE3", 5)}</td>
+      </tr></table>` : "";
       return `<table cellpadding="0" cellspacing="0" border="0" width="650" style="width: 650px; max-width: 650px; border-collapse: collapse; font-family: Calibri, &apos;Segoe UI&apos;, Arial, Helvetica, sans-serif; background-color: #ffffff;">
         ${signoff}
         <tr>
@@ -801,11 +809,11 @@
                   <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
                     <tr><td style="padding-bottom: 12px; border-bottom: 1px solid #F0ECF6;"><table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;"><tr>
                       <td valign="middle"><a href="https://activants.com" target="_blank"><img src="${ASSETS.activantsFull}" alt="Activants" width="150" height="25" style="display: block; border: 0;" /></a></td>
-                      <td valign="middle" align="right" width="76" style="width: 76px; border-left: 1px solid #E8E2F0; padding-left: 12px;">
+                      <td valign="middle" align="right" width="80" style="width: 80px; border-left: 1px solid #E8E2F0; padding-left: 12px;">
                         <table cellpadding="0" cellspacing="0" border="0" align="right" style="border-collapse: collapse;">
                           <tr>
-                            <td valign="middle" style="padding-right: 8px;"><a href="https://activants.com" target="_blank"><img src="${ASSETS.agileap}" alt="AgileAP" width="24" height="24" style="display: block; border: 0;" /></a></td>
-                            <td valign="middle"><a href="https://activants.com" target="_blank"><img src="${ASSETS.partnerK}" alt="Partner" width="24" height="23" style="display: block; border: 0;" /></a></td>
+                            <td valign="middle" style="padding-right: 8px;"><a href="${f.li2Url || "https://www.linkedin.com/company/agileap-finance-automation/"}" target="_blank"><img src="${ASSETS.agileap}" alt="AgileAP" width="27" height="27" style="display: block; border: 0;" /></a></td>
+                            <td valign="middle"><a href="${f.li3Url || "https://www.linkedin.com/company/kanta-ai/"}" target="_blank"><img src="${ASSETS.partnerK}" alt="Kanta" width="23" height="22" style="display: block; border: 0;" /></a></td>
                           </tr>
                         </table>
                       </td>
@@ -844,8 +852,8 @@
               <tr><td align="center" style="padding-top: 12px; border-top: 1px solid #E4DCEF;">
                 <table cellpadding="0" cellspacing="0" border="0" align="center" style="border-collapse: collapse;">
                   <tr>
-                    <td valign="middle" style="padding-right: 8px;"><a href="https://activants.com" target="_blank"><img src="${ASSETS.agileap}" alt="AgileAP" width="28" height="28" style="display: block; border: 0;" /></a></td>
-                    <td valign="middle"><a href="https://activants.com" target="_blank"><img src="${ASSETS.partnerK}" alt="Partner" width="28" height="27" style="display: block; border: 0;" /></a></td>
+                    <td valign="middle" style="padding-right: 8px;"><a href="${f.li2Url || "https://www.linkedin.com/company/agileap-finance-automation/"}" target="_blank"><img src="${ASSETS.agileap}" alt="AgileAP" width="31" height="31" style="display: block; border: 0;" /></a></td>
+                    <td valign="middle"><a href="${f.li3Url || "https://www.linkedin.com/company/kanta-ai/"}" target="_blank"><img src="${ASSETS.partnerK}" alt="Kanta" width="26" height="25" style="display: block; border: 0;" /></a></td>
                   </tr>
                 </table>
               </td></tr>
@@ -862,8 +870,7 @@
                   <tr><td width="19" valign="middle" style="padding: 2.5px 0;"><img src="${ASSETS.email}" alt="Email" width="14" height="14" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 2.5px 0 2.5px 5px; font-size: 12px;"><a href="mailto:${f.email}" style="color: #3D3849; text-decoration: none;">${f.email}</a></td></tr>
                   <tr><td width="19" valign="middle" style="padding: 2.5px 0;"><img src="${ASSETS.phone}" alt="Phone" width="14" height="14" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 2.5px 0 2.5px 5px; font-size: 12px;"><a href="${telHref(f.phone)}" style="color: #3D3849; text-decoration: none;">${f.phone}</a></td></tr>
                   <tr><td colspan="2" style="padding-top: 6px;"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;"><tr>
-                    ${f.li1Label ? `<td valign="middle" style="padding-right: 4px;"><img src="${ASSETS.linkedinPurple}" alt="LinkedIn" width="13" height="13" style="display: block; border: 0;" /></td><td valign="middle" style="padding-right: 8px; font-size: 11px;"><a href="${f.li1Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li1Label}</a></td>` : ""}
-                    ${f.li2Label ? `<td valign="middle" style="padding-right: 4px;"><img src="${ASSETS.linkedinPurple}" alt="LinkedIn" width="13" height="13" style="display: block; border: 0;" /></td><td valign="middle" style="font-size: 11px;"><a href="${f.li2Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li2Label}</a></td>` : ""}
+                    ${(f.li1Label || f.li2Label || f.li3Label) ? `<td valign="middle" style="padding-right: 5px;"><img src="${ASSETS.linkedinPurple}" alt="LinkedIn" width="13" height="13" style="display: block; border: 0;" /></td><td valign="middle" style="font-size: 11px; white-space: nowrap;">${renderLinkedinLinks(f, "#CFC5DF", 4)}</td>` : ""}
                   </tr></table></td></tr>
                 </table></td>
                 <td valign="top" style="padding-left: 14px; border-left: 1px solid #EDE7F4;"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
@@ -894,6 +901,7 @@
                 <tr><td width="22" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.phone}" alt="Phone" width="15" height="15" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 5px; font-size: 11.5px;"><a href="${telHref(f.phone)}" style="color: #3D3849; text-decoration: none;">${f.phone}</a></td></tr>
                 ${f.li1Label ? `<tr><td width="22" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.linkedin}" alt="LinkedIn" width="15" height="15" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 5px; font-size: 11.5px;"><a href="${f.li1Url}" target="_blank" style="color: #673091; text-decoration: underline;">linkedin/${f.li1Label}</a></td></tr>` : ""}
                 ${f.li2Label ? `<tr><td width="22" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.linkedin}" alt="LinkedIn" width="15" height="15" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 5px; font-size: 11.5px;"><a href="${f.li2Url}" target="_blank" style="color: #673091; text-decoration: underline;">linkedin/${f.li2Label}</a></td></tr>` : ""}
+                ${f.li3Label ? `<tr><td width="22" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.linkedin}" alt="LinkedIn" width="15" height="15" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 5px; font-size: 11.5px;"><a href="${f.li3Url}" target="_blank" style="color: #673091; text-decoration: underline;">linkedin/${f.li3Label}</a></td></tr>` : ""}
               </table></td></tr>
             </table>
           </td>
@@ -910,8 +918,8 @@
           </td>
           <td valign="bottom" align="right" width="90" style="width: 90px; padding: 0 10px 10px 0; text-align: right;">
             <table cellpadding="0" cellspacing="0" border="0" align="right" style="border-collapse: collapse;">
-              <tr><td align="center" style="padding-bottom: 10px;"><a href="https://activants.com" target="_blank"><img src="${ASSETS.agileap}" alt="AgileAP" width="30" height="30" style="display: block; border: 0;" /></a></td></tr>
-              <tr><td align="center" style="padding-bottom: 10px;"><a href="https://activants.com" target="_blank"><img src="${ASSETS.partnerK}" alt="Partner" width="30" height="29" style="display: block; border: 0;" /></a></td></tr>
+              <tr><td align="center" style="padding-bottom: 10px;"><a href="${f.li2Url || "https://www.linkedin.com/company/agileap-finance-automation/"}" target="_blank"><img src="${ASSETS.agileap}" alt="AgileAP" width="33" height="33" style="display: block; border: 0;" /></a></td></tr>
+              <tr><td align="center" style="padding-bottom: 10px;"><a href="${f.li3Url || "https://www.linkedin.com/company/kanta-ai/"}" target="_blank"><img src="${ASSETS.partnerK}" alt="Kanta" width="28" height="27" style="display: block; border: 0;" /></a></td></tr>
               <tr><td align="center"><a href="https://activants.com" target="_blank"><img src="${ASSETS.activantsIcon}" alt="Activants" width="32" height="27" style="display: block; border: 0;" /></a></td></tr>
             </table>
           </td>
@@ -947,6 +955,8 @@
         li1Url: esc(document.getElementById("f-li1-url").value.trim()),
         li2Label: esc(document.getElementById("f-li2-label").value.trim()),
         li2Url: esc(document.getElementById("f-li2-url").value.trim()),
+        li3Label: esc(document.getElementById("f-li3-label").value.trim()),
+        li3Url: esc(document.getElementById("f-li3-url").value.trim()),
         bannerStyle: document.getElementById("f-banner-style").value,
         showSignoff: document.getElementById("f-signoff").checked,
         showBanner: document.getElementById("f-banner").checked,
