@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activants Email Signature Generator</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f5f2f9;
+      color: #1a1721;
+      padding: 26px 20px;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .header h1 { margin: 0; font-size: 22px; color: #673091; letter-spacing: -0.2px; }
+    .header p { margin: 4px 0 0; font-size: 13.5px; color: #5c566a; }
+    .grid {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 3px 18px rgba(103, 48, 145, 0.07);
+      padding: 20px;
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 12.5px;
+      color: #673091;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .field { margin-bottom: 11px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #5c566a;
+      margin-bottom: 4px;
+    }
+    .field input[type="text"],
+    .field input[type="email"],
+    .field select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #ddd6e8;
+      border-radius: 7px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #ffffff;
+      color: #1a1721;
+    }
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: #673091;
+      box-shadow: 0 0 0 2px rgba(103, 48, 145, 0.13);
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      margin-bottom: 8px;
+      color: #3d3849;
+    }
+    .style-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .style-tab {
+      border: 1.5px solid #e2daee;
+      background: #faf8fd;
+      color: #5c566a;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .style-tab:hover { border-color: #9959A4; color: #673091; }
+    .style-tab.active {
+      background: #673091;
+      border-color: #673091;
+      color: #ffffff;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: #673091; color: #ffffff; }
+    .btn-primary:hover { background: #56267b; }
+    .btn-secondary { background: #f0eaf7; color: #673091; }
+    .btn-secondary:hover { background: #e5d9f3; }
+    .preview-box {
+      border: 1px dashed #d8cce9;
+      border-radius: 10px;
+      padding: 26px;
+      background: #ffffff;
+      overflow-x: auto;
+    }
+    .toast {
+      font-size: 13px;
+      font-weight: 600;
+      color: #2e6b2a;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+    .steps {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: #faf8fd;
+      border-left: 3px solid #673091;
+      border-radius: 6px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #5c566a;
+    }
+    .steps strong { color: #1a1721; }
+  
+    .banner-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 8px;
+      max-height: 228px;
+      overflow-y: auto;
+      padding: 4px 2px 6px;
+      margin-bottom: 14px;
+    }
+    .banner-thumb {
+      border: 2px solid #e6def2;
+      border-radius: 9px;
+      background: #faf8fd;
+      padding: 4px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+    .banner-thumb:hover {
+      border-color: #9959A4;
+      transform: translateY(-1px);
+    }
+    .banner-thumb.active {
+      border-color: #673091;
+      background: #f2e8fb;
+      box-shadow: 0 0 0 2px rgba(103, 48, 145, 0.18);
+    }
+    .banner-thumb img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 5px;
+    }
+    .banner-thumb-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #3d3849;
+      margin-top: 4px;
+      padding: 0 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .banner-thumb.active .banner-thumb-label {
+      color: #673091;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>Activants Email Signature Generator</h1>
+        <p>Choose a design option, edit your details on the left, and click <strong>Copy Signature for Outlook</strong>.</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Your Details</h2>
+        <div class="field">
+          <label for="f-name">Full Name</label>
+          <input id="f-name" type="text" value="Jean Ng" />
+        </div>
+        <div class="field">
+          <label for="f-title">Job Title</label>
+          <input id="f-title" type="text" value="Business Development Manager" />
+        </div>
+        <div class="field">
+          <label for="f-email">Email Address</label>
+          <input id="f-email" type="email" value="jean@activants.com" />
+        </div>
+        <div class="field">
+          <label for="f-phone">Mobile Phone</label>
+          <input id="f-phone" type="text" value="(65) 8088 0198" />
+        </div>
+        <div class="field">
+          <label for="f-li1-label">LinkedIn 1 Label</label>
+          <input id="f-li1-label" type="text" value="Activants" />
+        </div>
+        <div class="field">
+          <label for="f-li1-url">LinkedIn 1 URL</label>
+          <input id="f-li1-url" type="text" value="https://www.linkedin.com/company/activants" />
+        </div>
+        <div class="field">
+          <label for="f-li2-label">LinkedIn 2 Label</label>
+          <input id="f-li2-label" type="text" value="AgileAP" />
+        </div>
+        <div class="field">
+          <label for="f-li2-url">LinkedIn 2 URL</label>
+          <input id="f-li2-url" type="text" value="https://www.linkedin.com/company/agileap" />
+        </div>
+        <div class="field">
+          <label for="f-banner-style">Banner Style</label>
+          <select id="f-banner-style">
+            <option value="t01" selected>1. Violet Cyber Glow</option>
+            <option value="t02">2. Royal Plum Frame</option>
+            <option value="t03">3. Orchid &amp; Coral Silk</option>
+            <option value="t04">4. Activants Glass Facets</option>
+            <option value="t05">5. Soft Lilac Organic</option>
+            <option value="t06">6. Activants Bauhaus Pop</option>
+            <option value="t07">7. Obsidian &amp; Violet VIP</option>
+            <option value="t08">8. Lavender Mist Waves</option>
+            <option value="t09">9. Activants Glass Bento</option>
+            <option value="t10">10. Velvet Orchid Pulse</option>
+            <option value="spectrum">11. Spectrum Ribbons</option>
+            <option value="color-modern">12. Colorful Geometric</option>
+            <option value="aurora">13. Luminous Aurora Mesh</option>
+            <option value="grid">14. Modern Tech Grid</option>
+            <option value="minimal">15. Deep Purple Minimal</option>
+            <option value="light">16. Light Lilac Minimal</option>
+            <option value="classic">17. Original Colorful</option>
+          </select>
+        </div>
+        <div class="checkbox-row">
+          <input id="f-signoff" type="checkbox" />
+          <label for="f-signoff">Include "Thank you!" above signature</label>
+        </div>
+        <div class="checkbox-row">
+          <input id="f-banner" type="checkbox" checked />
+          <label for="f-banner">Include banner</label>
+        </div>
+        <div class="checkbox-row">
+          <input id="f-disclaimer" type="checkbox" checked />
+          <label for="f-disclaimer">Include confidentiality disclaimer</label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Design Style &amp; Live Outlook Preview</h2>
+        <div class="style-tabs" id="style-tabs"></div>
+        <div style="font-size: 11px; font-weight: 700; color: #7e7491; text-transform: uppercase; letter-spacing: 0.7px; margin: 4px 0 7px;">Banner Templates (17 Designs — Click Any Template)</div>
+        <div class="banner-gallery" id="banner-tabs"></div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="btn-copy">Copy Signature for Outlook</button>
+          <button class="btn btn-secondary" id="btn-download">Download Standalone HTML</button>
+          <span class="toast" id="toast">Copied! Paste into Outlook Signatures.</span>
+        </div>
+
+        <div class="preview-box" id="preview"></div>
+
+        <div class="steps">
+          <strong>How to add to Outlook:</strong><br />
+          1. Click <strong>Copy Signature for Outlook</strong> above.<br />
+          2. In <strong>Outlook (Mac / New Outlook / Web)</strong>: go to <strong>Settings &rarr; Mail &rarr; Compose and reply</strong> (or <strong>Outlook &rarr; Settings &rarr; Signatures</strong>), create a new signature, click inside the editor, and press <strong>Cmd+V</strong> / <strong>Ctrl+V</strong>.<br />
+          3. In <strong>Classic Outlook (Windows)</strong>: go to <strong>File &rarr; Options &rarr; Mail &rarr; Signatures</strong>, create a new signature, and press <strong>Ctrl+V</strong>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const REL_ASSETS = {
+  "email": "assets/icon-email.png",
+  "phone": "assets/icon-phone.png",
+  "linkedin": "assets/icon-linkedin.png",
+  "linkedinPurple": "assets/icon-linkedin-purple.png",
+  "location": "assets/icon-location.png",
+  "globe": "assets/icon-globe.png",
+  "agileap": "assets/logo-agileap.png",
+  "activantsIcon": "assets/logo-activants.png",
+  "activantsFull": "assets/logo-activants-full.png",
+  "activantsWhite": "assets/logo-activants-white.png",
+  "t01": "assets/banner-t01-cyber-glow.jpg",
+  "t02": "assets/banner-t02-emerald-sage.jpg",
+  "t03": "assets/banner-t03-sunset-coral.jpg",
+  "t04": "assets/banner-t04-royal-sapphire.jpg",
+  "t05": "assets/banner-t05-sand-terracotta.jpg",
+  "t06": "assets/banner-t06-color-pop.jpg",
+  "t07": "assets/banner-t07-obsidian-gold.jpg",
+  "t08": "assets/banner-t08-ocean-breeze.jpg",
+  "t09": "assets/banner-t09-lavender-bento.jpg",
+  "t10": "assets/banner-t10-crimson-velvet.jpg",
+  "bannerSpectrum": "assets/activants-banner-spectrum-ribbons.jpg",
+  "bannerColorModern": "assets/activants-banner-colorful-modern.jpg",
+  "bannerAurora": "assets/activants-banner-aurora.jpg",
+  "bannerGrid": "assets/activants-banner-tech-grid.jpg",
+  "bannerMinimal": "assets/activants-banner-minimal.jpg",
+  "bannerLight": "assets/activants-banner-light.jpg",
+  "bannerClassic": "assets/activants-banner.jpg"
+};
+    const ASSETS = {};
+    const IS_HTTPS = window.location.protocol === "https:";
+    for (const [k, v] of Object.entries(REL_ASSETS)) {
+      ASSETS[k] = IS_HTTPS ? new URL(v, window.location.href).href : v;
+    }
+    let activeStyle = "minimalist";
+
+    function esc(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function telHref(phone) {
+      return "tel:" + String(phone || "").replace(/[^+\d]/g, "");
+    }
+
+    function bannerImgRow(f, topPad, overrideStyle) {
+      if (!f.showBanner) return "";
+      const style = overrideStyle || f.bannerStyle;
+      const BANNER_MAP = {
+        t01: ASSETS.t01, t02: ASSETS.t02, t03: ASSETS.t03, t04: ASSETS.t04, t05: ASSETS.t05,
+        t06: ASSETS.t06, t07: ASSETS.t07, t08: ASSETS.t08, t09: ASSETS.t09, t10: ASSETS.t10,
+        spectrum: ASSETS.bannerSpectrum, "color-modern": ASSETS.bannerColorModern,
+        aurora: ASSETS.bannerAurora, grid: ASSETS.bannerGrid,
+        minimal: ASSETS.bannerMinimal, light: ASSETS.bannerLight, classic: ASSETS.bannerClassic
+      };
+      const src = BANNER_MAP[style] || ASSETS.t01;
+      const h = style === "classic" ? 171 : 124;
+      return `<tr>
+        <td style="padding-top: ${topPad}px;">
+          <a href="https://activants.com" target="_blank" style="text-decoration: none;">
+            <img src="${src}" alt="AI-Driven Innovation, Tailored For You — Activants" width="650" height="${h}" style="display: block; width: 650px; max-width: 100%; height: auto; border: 0; outline: none; text-decoration: none;" />
+          </a>
+        </td>
+      </tr>`;
+    }
+
+    function disclaimerRow(f) {
+      if (!f.showDisclaimer) return "";
+      return `<tr>
+        <td style="padding-top: 12px; font-family: Calibri, &apos;Segoe UI&apos;, Arial, Helvetica, sans-serif; font-size: 9.5px; line-height: 14.5px; color: #948FA1; text-align: left;">
+          The information transmitted is intended only for the person or entity to which it is addressed and may contain confidential and/or privileged material. Any review, retransmission, dissemination or other use of, or taking of any action in reliance upon, this information by persons or entities other than the intended recipient is prohibited. If you received this in error, please contact the sender and delete the material from any computer.<br />
+          <span style="color: #6F697E; font-weight: 600;">Activants Pte Ltd</span> &middot; 24 Sin Ming Lane #08-105 Singapore 573970
+        </td>
+      </tr>`;
+    }
+
+    // NEW OPTION 1: Bold Purple Header Card (High-Impact Luxury Corporate)
+    function buildBoldHeader(f) {
+      const signoff = f.showSignoff ? `<tr><td style="padding-bottom: 14px; font-family: Calibri, &apos;Segoe UI&apos;, Arial, Helvetica, sans-serif; font-size: 13.5px; color: #1A1721;">Thank you!</td></tr>` : "";
+      const liLinks = (f.li1Label || f.li2Label) ? `<tr>
+        <td width="19" valign="middle" style="padding: 5px 0 0 0;"><img src="${ASSETS.linkedinPurple}" alt="LinkedIn" width="13" height="13" style="display: block; border: 0;" /></td>
+        <td valign="middle" style="padding: 5px 0 0 6px; font-size: 11.5px; line-height: 16px;">
+          ${f.li1Label ? `<a href="${f.li1Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li1Label}</a>` : ""}
+          ${f.li1Label && f.li2Label ? `<span style="color: #D2C7E2; padding: 0 5px;">&middot;</span>` : ""}
+          ${f.li2Label ? `<a href="${f.li2Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li2Label}</a>` : ""}
+        </td>
+      </tr>` : "";
+
+      return `<table cellpadding="0" cellspacing="0" border="0" width="650" style="width: 650px; max-width: 650px; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-family: Calibri, &apos;Segoe UI&apos;, Arial, Helvetica, sans-serif; background-color: #ffffff;">
+        ${signoff}
+        <tr>
+          <td style="border: 1px solid #E6DFF0;">
+            <table cellpadding="0" cellspacing="0" border="0" width="648" style="width: 648px; border-collapse: collapse;">
+              <!-- Deep Activants Purple Header Band -->
+              <tr>
+                <td bgcolor="#5A2783" style="background-color: #5A2783; padding: 15px 22px;">
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
+                    <tr>
+                      <td valign="middle" align="left">
+                        <div style="font-family: Calibri, &apos;Segoe UI&apos;, Arial, Helvetica, sans-serif; font-size: 18px; line-height: 22px; font-weight: bold; color: #FFFFFF; letter-spacing: 0.2px;">${f.name}</div>
+                        <div style="padding-top: 2px; font-family: Calibri, &apos;Segoe UI&apos;, Arial, Helvetica, sans-serif; font-size: 12px; line-height: 16px; color: #E2CCF2;">${f.title}</div>
+                      </td>
+                      <td valign="middle" align="right" width="134" style="width: 134px; text-align: right;">
+                        <a href="https://activants.com" target="_blank" style="text-decoration: none;">
+                          <img src="${ASSETS.activantsWhite}" alt="Activants" width="132" height="22" align="right" style="display: block; margin-left: auto; border: 0;" />
+                        </a>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <!-- Soft Lavender Accent Hairline -->
+              <tr>
+                <td height="3" bgcolor="#9959A4" style="height: 3px; background-color: #9959A4; font-size: 1px; line-height: 3px;">&nbsp;</td>
+              </tr>
+              <!-- Clean White Contact Card Body -->
+              <tr>
+                <td bgcolor="#FFFFFF" style="background-color: #FFFFFF; padding: 16px 22px;">
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
+                    <tr>
+                      <td valign="top" width="225" style="width: 225px; padding-right: 18px; border-right: 1px solid #EFEAF6; vertical-align: top;">
+                        <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+                          <tr>
+                            <td width="19" valign="middle" style="padding: 2.5px 0;"><img src="${ASSETS.email}" alt="Email" width="13" height="13" style="display: block; border: 0;" /></td>
+                            <td valign="middle" style="padding: 2.5px 0 2.5px 6px; font-size: 12px; color: #2E293A;"><a href="mailto:${f.email}" style="color: #2E293A; text-decoration: none;">${f.email}</a></td>
+                          </tr>
+                          <tr>
+                            <td width="19" valign="middle" style="padding: 2.5px 0;"><img src="${ASSETS.phone}" alt="Phone" width="13" height="13" style="display: block; border: 0;" /></td>
+                            <td valign="middle" style="padding: 2.5px 0 2.5px 6px; font-size: 12px; color: #2E293A;"><a href="${telHref(f.phone)}" style="color: #2E293A; text-decoration: none;">${f.phone}</a></td>
+                          </tr>
+                          ${liLinks}
+                        </table>
+                      </td>
+                      <td valign="top" style="padding-left: 20px; vertical-align: top;">
+                        <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
+                          <tr>
+                            <td valign="top">
+                              <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+                                <tr>
+                                  <td width="19" valign="top" style="padding: 3px 0;"><img src="${ASSETS.location}" alt="Address" width="13" height="13" style="display: block; border: 0;" /></td>
+                                  <td valign="top" style="padding: 1px 0 5px 6px; font-size: 11.5px; line-height: 16px; color: #5C566A;">24 Sin Ming Lane, #08-105, Midview City<br />Singapore 573970</td>
+                                </tr>
+                                <tr>
+                                  <td width="19" valign="middle" style="padding: 2.5px 0;"><img src="${ASSETS.globe}" alt="Website" width="13" height="13" style="display: block; border: 0;" /></td>
+                                  <td valign="middle" style="padding: 2.5px 0 2.5px 6px; font-size: 11.5px; white-space: nowrap;"><a href="https://activants.com" target="_blank" style="color: #673091; text-decoration: none;">activants.com</a> <span style="color: #D2C7E2;">&middot;</span> <a href="mailto:info@activants.com" style="color: #673091; text-decoration: none;">info@activants.com</a></td>
+                                </tr>
+                                <tr>
+                                  <td width="19" valign="middle" style="padding: 2.5px 0;"><img src="${ASSETS.phone}" alt="Office" width="13" height="13" style="display: block; border: 0;" /></td>
+                                  <td valign="middle" style="padding: 2.5px 0 2.5px 6px; font-size: 11.5px; color: #5C566A;"><a href="tel:+6566847044" style="color: #5C566A; text-decoration: none;">(65) 6684 7044</a></td>
+                                </tr>
+                              </table>
+                            </td>
+                            <td valign="bottom" align="right" width="38" style="width: 38px; text-align: right; vertical-align: bottom;">
+                              <a href="https://activants.com" target="_blank" style="text-decoration: none;">
+                                <img src="${ASSETS.agileap}" alt="AgileAP" width="26" height="26" style="display: block; border: 0;" />
+                              </a>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        ${bannerImgRow(f, 14)}
+        ${disclaimerRow(f)}
+      </table>`;
+    }
+
+    // NEW OPTION 2: Ultra-Compact Editorial (Minimalist Single-Strip for Clean Threads)
+    function buildUltraCompact(f) {
+      const signoff = f.showSignoff ? `<tr><td style="padding-bottom: 12px; font-size: 13.5px; color: #1A1721;">Thank you!</td></tr>` : "";
+      return `<table cellpadding="0" cellspacing="0" border="0" width="650" style="width: 650px; max-width: 650px; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-family: Calibri, &apos;Segoe UI&apos;, Arial, Helvetica, sans-serif; background-color: #ffffff;">
+        ${signoff}
+        <tr>
+          <td>
+            <table cellpadding="0" cellspacing="0" border="0" width="650" style="width: 650px; border-collapse: collapse;">
+              <tr>
+                <!-- Left Compact Brand Emblem -->
+                <td width="72" valign="middle" align="left" style="width: 72px; padding: 2px 16px 2px 0; border-right: 2px solid #673091; vertical-align: middle;">
+                  <a href="https://activants.com" target="_blank" style="text-decoration: none;">
+                    <img src="${ASSETS.activantsIcon}" alt="Activants" width="52" height="44" style="display: block; border: 0;" />
+                  </a>
+                </td>
+                <!-- Right Ultra-Clean Compact Lines -->
+                <td valign="middle" style="padding: 2px 0 2px 18px; vertical-align: middle;">
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
+                    <!-- Line 1: Name + Role + AgileAP mark -->
+                    <tr>
+                      <td valign="middle" style="padding-bottom: 5px;">
+                        <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
+                          <tr>
+                            <td valign="middle" style="font-family: Calibri, &apos;Segoe UI&apos;, Arial, Helvetica, sans-serif;">
+                              <span style="font-size: 17px; font-weight: bold; color: #1A1721; letter-spacing: -0.2px;">${f.name}</span>
+                              <span style="color: #CFC4E0; padding: 0 8px; font-size: 13px;">|</span>
+                              <span style="font-size: 12.5px; font-weight: 600; color: #673091;">${f.title}</span>
+                            </td>
+                            <td valign="middle" align="right" width="26" style="width: 26px; text-align: right;">
+                              <a href="https://activants.com" target="_blank" style="text-decoration: none;">
+                                <img src="${ASSETS.agileap}" alt="AgileAP" width="20" height="20" style="display: block; border: 0;" />
+                              </a>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                    <!-- Line 2: Direct Email, Mobile & LinkedIn -->
+                    <tr>
+                      <td style="padding-bottom: 7px;">
+                        <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+                          <tr>
+                            <td valign="middle" style="padding-right: 5px;"><img src="${ASSETS.email}" alt="Email" width="12" height="12" style="display: block; border: 0;" /></td>
+                            <td valign="middle" style="padding-right: 12px; font-size: 11.5px; white-space: nowrap;"><a href="mailto:${f.email}" style="color: #3D3849; text-decoration: none;">${f.email}</a></td>
+                            <td valign="middle" style="padding-right: 5px;"><img src="${ASSETS.phone}" alt="Phone" width="12" height="12" style="display: block; border: 0;" /></td>
+                            <td valign="middle" style="padding-right: 12px; font-size: 11.5px; white-space: nowrap;"><a href="${telHref(f.phone)}" style="color: #3D3849; text-decoration: none;">${f.phone}</a></td>
+                            ${(f.li1Label || f.li2Label) ? `<td valign="middle" style="padding-right: 5px;"><img src="${ASSETS.linkedinPurple}" alt="LinkedIn" width="12" height="12" style="display: block; border: 0;" /></td>
+                            <td valign="middle" style="font-size: 11.5px; white-space: nowrap;">
+                              ${f.li1Label ? `<a href="${f.li1Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li1Label}</a>` : ""}
+                              ${f.li1Label && f.li2Label ? `<span style="color: #CFC4E0; padding: 0 4px;">&middot;</span>` : ""}
+                              ${f.li2Label ? `<a href="${f.li2Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li2Label}</a>` : ""}
+                            </td>` : ""}
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                    <!-- Line 3: Quiet Company Meta Bar -->
+                    <tr>
+                      <td style="padding-top: 7px; border-top: 1px solid #EFEAF6; font-size: 11px; line-height: 15px; color: #7C758A;">
+                        <strong style="color: #673091; font-weight: 600;">Activants</strong> &nbsp;&middot;&nbsp; 24 Sin Ming Lane #08-105, Midview City, Singapore 573970 &nbsp;&middot;&nbsp; <a href="https://activants.com" target="_blank" style="color: #673091; text-decoration: none;">activants.com</a> &nbsp;&middot;&nbsp; <a href="tel:+6566847044" style="color: #7C758A; text-decoration: none;">(65) 6684 7044</a>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        ${bannerImgRow(f, 15)}
+        ${disclaimerRow(f)}
+      </table>`;
+    }
+
+    // NEW OPTION 3: Soft Lilac Studio Card (Warm Monochrome Activants Editorial Card)
+    function buildLilacStudio(f) {
+      const signoff = f.showSignoff ? `<tr><td style="padding-bottom: 14px; font-size: 13.5px; color: #1A1721;">Thank you!</td></tr>` : "";
+      return `<table cellpadding="0" cellspacing="0" border="0" width="650" style="width: 650px; max-width: 650px; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-family: Calibri, &apos;Segoe UI&apos;, Arial, Helvetica, sans-serif; background-color: #ffffff;">
+        ${signoff}
+        <tr>
+          <td bgcolor="#FAF7FE" style="background-color: #FAF7FE; border: 1px solid #EAE1F5; padding: 20px 24px;">
+            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
+              <tr>
+                <!-- Left Brand Column -->
+                <td valign="top" width="182" style="width: 182px; padding-right: 22px; border-right: 1px solid #E5DAEE; vertical-align: top;">
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
+                    <tr>
+                      <td style="padding-bottom: 8px;">
+                        <a href="https://activants.com" target="_blank" style="text-decoration: none;">
+                          <img src="${ASSETS.activantsFull}" alt="Activants" width="142" height="24" style="display: block; border: 0;" />
+                        </a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="padding-bottom: 18px; font-size: 10.5px; line-height: 15px; color: #8A7A9E;">
+                        AI-Driven Innovation,<br />Tailored For You
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+                          <tr>
+                            <td valign="middle" style="padding-right: 10px;">
+                              <a href="https://activants.com" target="_blank" style="text-decoration: none;">
+                                <img src="${ASSETS.agileap}" alt="AgileAP" width="22" height="22" style="display: block; border: 0;" />
+                              </a>
+                            </td>
+                            ${f.li1Label ? `<td valign="middle" style="padding-right: 4px;"><a href="${f.li1Url}" target="_blank" style="text-decoration: none;"><img src="${ASSETS.linkedinPurple}" alt="LinkedIn" width="13" height="13" style="display: block; border: 0;" /></a></td>
+                            <td valign="middle" style="padding-right: 8px; font-size: 11px;"><a href="${f.li1Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li1Label}</a></td>` : ""}
+                            ${f.li2Label ? `<td valign="middle" style="font-size: 11px;"><span style="color: #CFC3E0; padding-right: 6px;">&middot;</span><a href="${f.li2Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li2Label}</a></td>` : ""}
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+                <!-- Right Sender & Office Details -->
+                <td valign="top" style="padding-left: 24px; vertical-align: top;">
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
+                    <tr>
+                      <td style="padding-bottom: 5px; font-size: 20px; line-height: 24px; font-weight: bold; color: #1A1721; letter-spacing: -0.2px;">${f.name}</td>
+                    </tr>
+                    <tr>
+                      <td style="padding-bottom: 13px;">
+                        <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+                          <tr>
+                            <td bgcolor="#EFE7F9" style="background-color: #EFE7F9; padding: 3px 10px; font-size: 11.5px; font-weight: 600; color: #673091; letter-spacing: 0.1px;">${f.title}</td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="padding-bottom: 6px;">
+                        <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+                          <tr>
+                            <td width="18" valign="middle"><img src="${ASSETS.email}" alt="Email" width="13" height="13" style="display: block; border: 0;" /></td>
+                            <td valign="middle" style="padding: 0 14px 0 5px; font-size: 12px; white-space: nowrap;"><a href="mailto:${f.email}" style="color: #2E293A; text-decoration: none;">${f.email}</a></td>
+                            <td width="18" valign="middle"><img src="${ASSETS.phone}" alt="Mobile" width="13" height="13" style="display: block; border: 0;" /></td>
+                            <td valign="middle" style="padding-left: 5px; font-size: 12px; white-space: nowrap;"><a href="${telHref(f.phone)}" style="color: #2E293A; text-decoration: none;">${f.phone}</a></td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="padding-bottom: 6px;">
+                        <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+                          <tr>
+                            <td width="18" valign="middle"><img src="${ASSETS.globe}" alt="Website" width="13" height="13" style="display: block; border: 0;" /></td>
+                            <td valign="middle" style="padding: 0 14px 0 5px; font-size: 11.5px; white-space: nowrap;"><a href="https://activants.com" target="_blank" style="color: #673091; text-decoration: none;">activants.com</a></td>
+                            <td width="18" valign="middle"><img src="${ASSETS.email}" alt="Info" width="13" height="13" style="display: block; border: 0;" /></td>
+                            <td valign="middle" style="padding: 0 14px 0 5px; font-size: 11.5px; white-space: nowrap;"><a href="mailto:info@activants.com" style="color: #673091; text-decoration: none;">info@activants.com</a></td>
+                            <td valign="middle" style="font-size: 11.5px; color: #675E78; white-space: nowrap;"><a href="tel:+6566847044" style="color: #675E78; text-decoration: none;">(65) 6684 7044</a></td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+                          <tr>
+                            <td width="18" valign="middle"><img src="${ASSETS.location}" alt="Address" width="13" height="13" style="display: block; border: 0;" /></td>
+                            <td valign="middle" style="padding-left: 5px; font-size: 11px; color: #675E78;">24 Sin Ming Lane, #08-105, Midview City, Singapore 573970</td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        ${bannerImgRow(f, 14)}
+        ${disclaimerRow(f)}
+      </table>`;
+    }
+
+    function buildMinimalist(f) {
+      const signoff = f.showSignoff ? `<tr><td style="padding-bottom: 14px; font-size: 13.5px; color: #1A1721;">Thank you!</td></tr>` : "";
+      const liCell = (f.li1Label || f.li2Label) ? `<tr>
+        <td width="19" valign="middle" style="width: 19px; padding: 6px 0 2px 0;"><img src="${ASSETS.linkedinPurple}" alt="LinkedIn" width="13" height="13" style="display: block; border: 0;" /></td>
+        <td valign="middle" style="padding: 6px 0 2px 6px; font-size: 11.5px; line-height: 16px;">
+          ${f.li1Label ? `<a href="${f.li1Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li1Label}</a>` : ""}
+          ${f.li1Label && f.li2Label ? `<span style="color: #CFC5DF; padding: 0 5px;">&middot;</span>` : ""}
+          ${f.li2Label ? `<a href="${f.li2Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li2Label}</a>` : ""}
+        </td>
+      </tr>` : "";
+
+      return `<table cellpadding="0" cellspacing="0" border="0" width="650" style="width: 650px; max-width: 650px; border-collapse: collapse; font-family: Calibri, &apos;Segoe UI&apos;, Arial, Helvetica, sans-serif; background-color: #ffffff;">
+        ${signoff}
+        <tr>
+          <td>
+            <table cellpadding="0" cellspacing="0" border="0" width="650" style="width: 650px; border-collapse: collapse;">
+              <tr>
+                <td valign="bottom" align="left">
+                  <div style="font-size: 20px; line-height: 24px; font-weight: bold; color: #1A1721; letter-spacing: -0.2px;">${f.name}</div>
+                  <div style="padding-top: 3px; font-size: 12.5px; line-height: 17px; font-weight: 500; color: #673091;">${f.title}</div>
+                </td>
+                <td valign="bottom" align="right" style="padding-bottom: 2px;">
+                  <table cellpadding="0" cellspacing="0" border="0" align="right" style="border-collapse: collapse;">
+                    <tr>
+                      <td valign="middle" style="padding-right: 12px;"><a href="https://activants.com" target="_blank"><img src="${ASSETS.activantsFull}" alt="Activants" width="134" height="22" style="display: block; border: 0;" /></a></td>
+                      <td valign="middle" width="1" bgcolor="#E4DCF0" style="width: 1px; background-color: #E4DCF0; font-size: 1px; line-height: 20px;">&nbsp;</td>
+                      <td valign="middle" style="padding-left: 12px;"><a href="https://activants.com" target="_blank"><img src="${ASSETS.agileap}" alt="AgileAP" width="22" height="22" style="display: block; border: 0;" /></a></td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding: 14px 0 15px 0;">
+            <table cellpadding="0" cellspacing="0" border="0" width="650" style="width: 650px; border-collapse: collapse;">
+              <tr>
+                <td width="48" height="2" bgcolor="#673091" style="width: 48px; height: 2px; background-color: #673091; font-size: 1px; line-height: 2px;">&nbsp;</td>
+                <td width="20" height="2" bgcolor="#9959A4" style="width: 20px; height: 2px; background-color: #9959A4; font-size: 1px; line-height: 2px;">&nbsp;</td>
+                <td width="582" height="1" bgcolor="#EAE4F3" style="width: 582px; height: 1px; background-color: #EAE4F3; font-size: 1px; line-height: 1px;">&nbsp;</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <table cellpadding="0" cellspacing="0" border="0" width="650" style="width: 650px; border-collapse: collapse;">
+              <tr>
+                <td valign="top" width="255" style="width: 255px; padding-right: 24px;">
+                  <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+                    <tr><td width="19" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.email}" alt="Email" width="13" height="13" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 6px; font-size: 12px; color: #3D3849;"><a href="mailto:${f.email}" style="color: #3D3849; text-decoration: none;">${f.email}</a></td></tr>
+                    <tr><td width="19" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.phone}" alt="Mobile" width="13" height="13" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 6px; font-size: 12px; color: #3D3849;"><a href="${telHref(f.phone)}" style="color: #3D3849; text-decoration: none;">${f.phone}</a></td></tr>
+                    ${liCell}
+                  </table>
+                </td>
+                <td valign="top" width="395" style="width: 395px; padding-left: 24px; border-left: 1px solid #F0EBF7;">
+                  <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+                    <tr><td width="19" valign="top" style="padding: 4px 0;"><img src="${ASSETS.location}" alt="Address" width="13" height="13" style="display: block; border: 0;" /></td><td valign="top" style="padding: 2px 0 5px 6px; font-size: 11.5px; line-height: 16px; color: #5C566A;">24 Sin Ming Lane, #08-105, Midview City<br />Singapore 573970</td></tr>
+                    <tr>
+                      <td colspan="2" style="padding-top: 3px;">
+                        <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+                          <tr>
+                            <td width="19" valign="middle"><img src="${ASSETS.email}" alt="Email" width="13" height="13" style="display: block; border: 0;" /></td>
+                            <td valign="middle" style="padding: 0 11px 0 5px; font-size: 11.5px; white-space: nowrap;"><a href="mailto:info@activants.com" style="color: #673091; text-decoration: none;">info@activants.com</a></td>
+                            <td width="16" valign="middle"><img src="${ASSETS.globe}" alt="Website" width="13" height="13" style="display: block; border: 0;" /></td>
+                            <td valign="middle" style="padding: 0 11px 0 4px; font-size: 11.5px; white-space: nowrap;"><a href="https://activants.com" target="_blank" style="color: #673091; text-decoration: none;">activants.com</a></td>
+                            <td width="16" valign="middle"><img src="${ASSETS.phone}" alt="Office" width="13" height="13" style="display: block; border: 0;" /></td>
+                            <td valign="middle" style="padding-left: 4px; font-size: 11.5px; color: #5C566A; white-space: nowrap;"><a href="tel:+6566847044" style="color: #5C566A; text-decoration: none;">(65) 6684 7044</a></td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        ${bannerImgRow(f, 18)}
+        ${disclaimerRow(f)}
+      </table>`;
+    }
+
+    function buildExecutive(f) {
+      const signoff = f.showSignoff ? `<tr><td style="padding-bottom: 14px; font-size: 13.5px; color: #1A1721;">Thank you!</td></tr>` : "";
+      const liHtml = `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;"><tr>
+        ${f.li1Label ? `<td valign="middle" style="padding-right: 5px;"><a href="${f.li1Url}" target="_blank"><img src="${ASSETS.linkedinPurple}" alt="LinkedIn" width="14" height="14" style="display: block; border: 0;" /></a></td><td valign="middle" style="padding-right: 10px; font-size: 11.5px;"><a href="${f.li1Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li1Label}</a></td>` : ""}
+        ${f.li1Label && f.li2Label ? `<td valign="middle" style="padding-right: 10px; color: #D5CBE3; font-size: 11px;">|</td>` : ""}
+        ${f.li2Label ? `<td valign="middle" style="padding-right: 5px;"><a href="${f.li2Url}" target="_blank"><img src="${ASSETS.linkedinPurple}" alt="LinkedIn" width="14" height="14" style="display: block; border: 0;" /></a></td><td valign="middle" style="font-size: 11.5px;"><a href="${f.li2Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li2Label}</a></td>` : ""}
+      </tr></table>`;
+      return `<table cellpadding="0" cellspacing="0" border="0" width="650" style="width: 650px; max-width: 650px; border-collapse: collapse; font-family: Calibri, &apos;Segoe UI&apos;, Arial, Helvetica, sans-serif; background-color: #ffffff;">
+        ${signoff}
+        <tr>
+          <td style="border-left: 4px solid #673091; padding: 4px 0 6px 18px;">
+            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
+              <tr>
+                <td valign="top" width="248" style="width: 248px; padding: 2px 22px 4px 0; border-right: 1px solid #E8E2F0;">
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
+                    <tr><td style="font-size: 19px; line-height: 23px; font-weight: bold; color: #1A1721;">${f.name}</td></tr>
+                    <tr><td style="padding-top: 2px; padding-bottom: 10px; font-size: 12.5px; font-weight: 600; color: #673091;">${f.title}</td></tr>
+                    <tr><td style="padding-bottom: 11px;"><table cellpadding="0" cellspacing="0" border="0" width="32" style="width: 32px; border-collapse: collapse;"><tr><td height="2" bgcolor="#9959A4" style="height: 2px; background-color: #9959A4; font-size: 1px; line-height: 2px;">&nbsp;</td></tr></table></td></tr>
+                    <tr><td><table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+                      <tr><td width="20" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.email}" alt="Email" width="14" height="14" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 6px; font-size: 12px; color: #3D3849;"><a href="mailto:${f.email}" style="color: #3D3849; text-decoration: none;">${f.email}</a></td></tr>
+                      <tr><td width="20" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.phone}" alt="Mobile" width="14" height="14" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 6px; font-size: 12px; color: #3D3849;"><a href="${telHref(f.phone)}" style="color: #3D3849; text-decoration: none;">${f.phone}</a></td></tr>
+                    </table></td></tr>
+                    <tr><td style="padding-top: 9px;">${liHtml}</td></tr>
+                  </table>
+                </td>
+                <td valign="top" width="358" style="width: 358px; padding: 2px 0 4px 24px;">
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
+                    <tr><td style="padding-bottom: 12px; border-bottom: 1px solid #F0ECF6;"><table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;"><tr>
+                      <td valign="middle"><a href="https://activants.com" target="_blank"><img src="${ASSETS.activantsFull}" alt="Activants" width="150" height="25" style="display: block; border: 0;" /></a></td>
+                      <td valign="middle" align="right" width="44" style="width: 44px; border-left: 1px solid #E8E2F0; padding-left: 12px;"><a href="https://activants.com" target="_blank"><img src="${ASSETS.agileap}" alt="AgileAP" width="26" height="26" style="display: block; border: 0;" /></a></td>
+                    </tr></table></td></tr>
+                    <tr><td style="padding-top: 11px;"><table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
+                      <tr><td width="20" valign="top" style="padding: 2px 0 7px 0;"><img src="${ASSETS.location}" alt="Address" width="14" height="14" style="display: block; border: 0;" /></td><td valign="top" style="padding: 0 0 7px 6px; font-size: 11.5px; line-height: 16px; color: #5C566A;">24 Sin Ming Lane, #08-105, Midview City<br />Singapore 573970</td></tr>
+                      <tr><td colspan="2" style="padding: 2px 0 5px 0;"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;"><tr>
+                        <td width="20" valign="middle"><img src="${ASSETS.email}" alt="Email" width="14" height="14" style="display: block; border: 0;" /></td>
+                        <td valign="middle" style="padding: 0 12px 0 6px; font-size: 11.5px;"><a href="mailto:info@activants.com" style="color: #673091; text-decoration: none;">info@activants.com</a></td>
+                        <td width="18" valign="middle"><img src="${ASSETS.globe}" alt="Website" width="14" height="14" style="display: block; border: 0;" /></td>
+                        <td valign="middle" style="padding-left: 5px; font-size: 11.5px;"><a href="https://activants.com" target="_blank" style="color: #673091; text-decoration: none;">activants.com</a></td>
+                      </tr></table></td></tr>
+                      <tr><td width="20" valign="middle" style="padding: 2px 0;"><img src="${ASSETS.phone}" alt="Office" width="14" height="14" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 2px 0 2px 6px; font-size: 11.5px; color: #5C566A;"><a href="tel:+6566847044" style="color: #5C566A; text-decoration: none;">(65) 6684 7044</a></td></tr>
+                    </table></td></tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr><td height="12" style="height: 12px; font-size: 1px; line-height: 12px;">&nbsp;</td></tr>
+        <tr><td><table cellpadding="0" cellspacing="0" border="0" width="650" style="width: 650px; border-collapse: collapse;"><tr><td width="460" height="3" bgcolor="#673091" style="height: 3px; background-color: #673091; font-size: 1px; line-height: 3px;">&nbsp;</td><td width="190" height="3" bgcolor="#9959A4" style="height: 3px; background-color: #9959A4; font-size: 1px; line-height: 3px;">&nbsp;</td></tr></table></td></tr>
+        ${bannerImgRow(f, 12)}
+        ${disclaimerRow(f)}
+      </table>`;
+    }
+
+    function buildShowcase(f) {
+      const signoff = f.showSignoff ? `<tr><td style="padding-bottom: 14px; font-size: 13.5px; color: #1A1721;">Thank you!</td></tr>` : "";
+      return `<table cellpadding="0" cellspacing="0" border="0" width="650" style="width: 650px; max-width: 650px; border-collapse: collapse; font-family: Calibri, &apos;Segoe UI&apos;, Arial, Helvetica, sans-serif; background-color: #ffffff;">
+        ${signoff}
+        <tr><td><table cellpadding="0" cellspacing="0" border="0" width="650" style="width: 650px; border-collapse: collapse;"><tr>
+          <td width="118" valign="middle" align="center" bgcolor="#F7F3FB" style="width: 118px; background-color: #F7F3FB; padding: 16px 12px; text-align: center; border-right: 3px solid #673091;">
+            <table cellpadding="0" cellspacing="0" border="0" align="center" style="border-collapse: collapse;">
+              <tr><td align="center" style="padding-bottom: 14px;"><a href="https://activants.com" target="_blank"><img src="${ASSETS.activantsIcon}" alt="Activants" width="54" height="46" style="display: block; border: 0;" /></a></td></tr>
+              <tr><td align="center" style="padding-top: 12px; border-top: 1px solid #E4DCEF;"><a href="https://activants.com" target="_blank"><img src="${ASSETS.agileap}" alt="AgileAP" width="32" height="32" style="display: block; border: 0;" /></a></td></tr>
+            </table>
+          </td>
+          <td valign="top" style="padding: 8px 0 8px 22px;">
+            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
+              <tr><td style="padding-bottom: 10px; border-bottom: 1px solid #EDE7F4;"><table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;"><tr>
+                <td valign="bottom"><div style="font-size: 19px; line-height: 22px; font-weight: bold; color: #1A1721;">${f.name}</div><div style="padding-top: 2px; font-size: 12.5px; font-weight: 600; color: #673091;">${f.title}</div></td>
+                <td valign="middle" align="right"><a href="https://activants.com" target="_blank"><img src="${ASSETS.activantsFull}" alt="Activants" width="126" height="21" style="display: block; border: 0;" /></a></td>
+              </tr></table></td></tr>
+              <tr><td style="padding-top: 10px;"><table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;"><tr>
+                <td valign="top" width="235" style="width: 235px; padding-right: 14px;"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+                  <tr><td width="19" valign="middle" style="padding: 2.5px 0;"><img src="${ASSETS.email}" alt="Email" width="14" height="14" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 2.5px 0 2.5px 5px; font-size: 12px;"><a href="mailto:${f.email}" style="color: #3D3849; text-decoration: none;">${f.email}</a></td></tr>
+                  <tr><td width="19" valign="middle" style="padding: 2.5px 0;"><img src="${ASSETS.phone}" alt="Phone" width="14" height="14" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 2.5px 0 2.5px 5px; font-size: 12px;"><a href="${telHref(f.phone)}" style="color: #3D3849; text-decoration: none;">${f.phone}</a></td></tr>
+                  <tr><td colspan="2" style="padding-top: 6px;"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;"><tr>
+                    ${f.li1Label ? `<td valign="middle" style="padding-right: 4px;"><img src="${ASSETS.linkedinPurple}" alt="LinkedIn" width="13" height="13" style="display: block; border: 0;" /></td><td valign="middle" style="padding-right: 8px; font-size: 11px;"><a href="${f.li1Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li1Label}</a></td>` : ""}
+                    ${f.li2Label ? `<td valign="middle" style="padding-right: 4px;"><img src="${ASSETS.linkedinPurple}" alt="LinkedIn" width="13" height="13" style="display: block; border: 0;" /></td><td valign="middle" style="font-size: 11px;"><a href="${f.li2Url}" target="_blank" style="color: #673091; font-weight: 600; text-decoration: none;">${f.li2Label}</a></td>` : ""}
+                  </tr></table></td></tr>
+                </table></td>
+                <td valign="top" style="padding-left: 14px; border-left: 1px solid #EDE7F4;"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+                  <tr><td width="19" valign="top" style="padding: 2px 0;"><img src="${ASSETS.location}" alt="Address" width="14" height="14" style="display: block; border: 0;" /></td><td valign="top" style="padding: 0 0 5px 5px; font-size: 11px; line-height: 15px; color: #5C566A;">24 Sin Ming Lane, #08-105<br />Midview City, Singapore 573970</td></tr>
+                  <tr><td width="19" valign="middle" style="padding: 2px 0;"><img src="${ASSETS.globe}" alt="Website" width="14" height="14" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 2px 0 2px 5px; font-size: 11.5px;"><a href="https://activants.com" target="_blank" style="color: #673091; text-decoration: none;">activants.com</a> &middot; <a href="mailto:info@activants.com" style="color: #673091; text-decoration: none;">info@activants.com</a></td></tr>
+                  <tr><td width="19" valign="middle" style="padding: 2px 0;"><img src="${ASSETS.phone}" alt="Office" width="14" height="14" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 2px 0 2px 5px; font-size: 11.5px; color: #5C566A;"><a href="tel:+6566847044" style="color: #5C566A; text-decoration: none;">(65) 6684 7044</a></td></tr>
+                </table></td>
+              </tr></table></td></tr>
+            </table>
+          </td>
+        </tr></table></td></tr>
+        ${bannerImgRow(f, 16)}
+        ${disclaimerRow(f)}
+      </table>`;
+    }
+
+    function buildClassic(f) {
+      const signoff = f.showSignoff ? `<tr><td colspan="3" style="padding-bottom: 14px; font-size: 13.5px; color: #1A1721;">Thank you!</td></tr>` : "";
+      return `<table cellpadding="0" cellspacing="0" border="0" width="650" style="width: 650px; max-width: 650px; border-collapse: collapse; font-family: Calibri, &apos;Segoe UI&apos;, Arial, Helvetica, sans-serif; background-color: #ffffff;">
+        ${signoff}
+        <tr>
+          <td valign="top" width="225" style="width: 225px; padding: 4px 20px 10px 4px; border-right: 1.5px solid #673091;">
+            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
+              <tr><td style="font-size: 17px; line-height: 21px; font-weight: bold; color: #673091; text-transform: uppercase; padding-bottom: 4px;">${f.name}</td></tr>
+              <tr><td style="font-size: 12.5px; line-height: 17px; color: #5C566A; padding-bottom: 12px;">${f.title}</td></tr>
+              <tr><td><table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+                <tr><td width="22" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.email}" alt="Email" width="15" height="15" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 5px; font-size: 11.5px;"><a href="mailto:${f.email}" style="color: #3D3849; text-decoration: none;">${f.email}</a></td></tr>
+                <tr><td width="22" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.phone}" alt="Phone" width="15" height="15" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 5px; font-size: 11.5px;"><a href="${telHref(f.phone)}" style="color: #3D3849; text-decoration: none;">${f.phone}</a></td></tr>
+                ${f.li1Label ? `<tr><td width="22" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.linkedin}" alt="LinkedIn" width="15" height="15" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 5px; font-size: 11.5px;"><a href="${f.li1Url}" target="_blank" style="color: #673091; text-decoration: underline;">linkedin/${f.li1Label}</a></td></tr>` : ""}
+                ${f.li2Label ? `<tr><td width="22" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.linkedin}" alt="LinkedIn" width="15" height="15" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 5px; font-size: 11.5px;"><a href="${f.li2Url}" target="_blank" style="color: #673091; text-decoration: underline;">linkedin/${f.li2Label}</a></td></tr>` : ""}
+              </table></td></tr>
+            </table>
+          </td>
+          <td valign="top" width="335" style="width: 335px; padding: 4px 16px 10px 26px;">
+            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
+              <tr><td style="padding-bottom: 14px;"><a href="https://activants.com" target="_blank"><img src="${ASSETS.activantsFull}" alt="Activants" width="138" height="23" style="display: block; border: 0;" /></a></td></tr>
+              <tr><td><table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+                <tr><td width="24" valign="top" style="padding: 2px 0 10px 0;"><img src="${ASSETS.location}" alt="Address" width="16" height="16" style="display: block; border: 0;" /></td><td valign="top" style="padding: 0 0 10px 6px; font-size: 11.5px; line-height: 16px; color: #5C566A;">24 Sin Ming Lane<br />#08-105, Midview City<br />Singapore 573970</td></tr>
+                <tr><td width="24" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.email}" alt="Email" width="15" height="15" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 6px; font-size: 11.5px;"><a href="mailto:info@activants.com" style="color: #673091; text-decoration: underline;">info@activants.com</a></td></tr>
+                <tr><td width="24" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.globe}" alt="Website" width="15" height="15" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 6px; font-size: 11.5px;"><a href="https://activants.com" target="_blank" style="color: #673091; text-decoration: underline;">https://activants.com</a></td></tr>
+                <tr><td width="24" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.phone}" alt="Office" width="15" height="15" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 6px; font-size: 11.5px; color: #5C566A;"><a href="tel:+6566847044" style="color: #5C566A; text-decoration: none;">(65) 6684 7044</a></td></tr>
+              </table></td></tr>
+            </table>
+          </td>
+          <td valign="bottom" align="right" width="90" style="width: 90px; padding: 0 10px 10px 0; text-align: right;">
+            <table cellpadding="0" cellspacing="0" border="0" align="right" style="border-collapse: collapse;">
+              <tr><td align="center" style="padding-bottom: 12px;"><a href="https://activants.com" target="_blank"><img src="${ASSETS.agileap}" alt="AgileAP" width="34" height="34" style="display: block; border: 0;" /></a></td></tr>
+              <tr><td align="center"><a href="https://activants.com" target="_blank"><img src="${ASSETS.activantsIcon}" alt="Activants" width="36" height="31" style="display: block; border: 0;" /></a></td></tr>
+            </table>
+          </td>
+        </tr>
+        <tr><td colspan="3" height="10" style="height: 10px; font-size: 1px; line-height: 10px;">&nbsp;</td></tr>
+        <tr><td colspan="3" height="5" bgcolor="#673091" style="height: 5px; background-color: #673091; font-size: 1px; line-height: 5px;">&nbsp;</td></tr>
+        <tr><td colspan="3"><table cellpadding="0" cellspacing="0" border="0" width="650" style="width: 650px; border-collapse: collapse;">${bannerImgRow(f, 12)}${disclaimerRow(f)}</table></td></tr>
+      </table>`;
+    }
+
+    
+    const STYLES = [
+      { id: "bold-header", label: "Bold Purple Header", badge: "NEW", desc: "Deep Activants purple header ribbon with crisp white contact card & light lilac banner", fn: buildBoldHeader },
+      { id: "ultra-compact", label: "Ultra-Compact Editorial", badge: "NEW", desc: "Slim, high-density founder strip anchored by the Activants A emblem", fn: buildUltraCompact },
+      { id: "lilac-studio", label: "Soft Lilac Studio Card", badge: "NEW", desc: "Warm whisper-lilac asymmetric studio card with role badge pill", fn: buildLilacStudio },
+      { id: "minimalist", label: "Modern Minimalist", badge: "", desc: "Airy borderless editorial layout with fine two-tone accent rule", fn: buildMinimalist },
+      { id: "executive", label: "Modern Executive", badge: "", desc: "Left purple brand stripe with structured two-column layout", fn: buildExecutive },
+      { id: "showcase", label: "Brand Icon Showcase", badge: "", desc: "Left lilac emblem tile spotlighting Activants A + AgileAP marks", fn: buildShowcase },
+      { id: "classic", label: "Refreshed Classic", badge: "", desc: "Updated 3-column layout refreshed with new logos & palette", fn: buildClassic },
+    ];
+
+    // Put Modern Minimalist first in tab order while keeping all 7 options available
+    const ORDERED_IDS = ["minimalist", "bold-header", "ultra-compact", "lilac-studio", "executive", "showcase", "classic"];
+    const ORDERED_STYLES = ORDERED_IDS.map((id) => STYLES.find((s) => s.id === id)).filter(Boolean);
+
+    function getFields() {
+      return {
+        name: esc(document.getElementById("f-name").value.trim()),
+        title: esc(document.getElementById("f-title").value.trim()),
+        email: esc(document.getElementById("f-email").value.trim()),
+        phone: esc(document.getElementById("f-phone").value.trim()),
+        li1Label: esc(document.getElementById("f-li1-label").value.trim()),
+        li1Url: esc(document.getElementById("f-li1-url").value.trim()),
+        li2Label: esc(document.getElementById("f-li2-label").value.trim()),
+        li2Url: esc(document.getElementById("f-li2-url").value.trim()),
+        bannerStyle: document.getElementById("f-banner-style").value,
+        showSignoff: document.getElementById("f-signoff").checked,
+        showBanner: document.getElementById("f-banner").checked,
+        showDisclaimer: document.getElementById("f-disclaimer").checked,
+      };
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 3000);
+    }
+
+    function renderTabs() {
+      const wrap = document.getElementById("style-tabs");
+      wrap.innerHTML = "";
+      ORDERED_STYLES.forEach((s) => {
+        const b = document.createElement("button");
+        b.className = "style-tab" + (s.id === activeStyle ? " active" : "");
+        b.textContent = s.label;
+        b.addEventListener("click", () => {
+          activeStyle = s.id;
+          render();
+        });
+        wrap.appendChild(b);
+      });
+    }
+
+    const BANNER_CHOICES = [
+      { id: "t01", label: "Violet Cyber Glow", src: ASSETS.t01 },
+      { id: "t02", label: "Royal Plum Frame", src: ASSETS.t02 },
+      { id: "t03", label: "Orchid & Coral Silk", src: ASSETS.t03 },
+      { id: "t04", label: "Activants Glass Facets", src: ASSETS.t04 },
+      { id: "t05", label: "Soft Lilac Organic", src: ASSETS.t05 },
+      { id: "t06", label: "Activants Bauhaus Pop", src: ASSETS.t06 },
+      { id: "t07", label: "Obsidian & Violet VIP", src: ASSETS.t07 },
+      { id: "t08", label: "Lavender Mist Waves", src: ASSETS.t08 },
+      { id: "t09", label: "Activants Glass Bento", src: ASSETS.t09 },
+      { id: "t10", label: "Velvet Orchid Pulse", src: ASSETS.t10 },
+      { id: "spectrum", label: "Spectrum Ribbons", src: ASSETS.bannerSpectrum },
+      { id: "color-modern", label: "Colorful Geometric", src: ASSETS.bannerColorModern },
+      { id: "aurora", label: "Aurora Mesh", src: ASSETS.bannerAurora },
+      { id: "grid", label: "Modern Tech Grid", src: ASSETS.bannerGrid },
+      { id: "minimal", label: "Deep Purple Minimal", src: ASSETS.bannerMinimal },
+      { id: "light", label: "Light Lilac Minimal", src: ASSETS.bannerLight },
+      { id: "classic", label: "Original Colorful", src: ASSETS.bannerClassic },
+    ];
+
+    function renderBannerTabs() {
+      const wrap = document.getElementById("banner-tabs");
+      const current = document.getElementById("f-banner-style").value;
+      wrap.innerHTML = "";
+      BANNER_CHOICES.forEach((b) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "banner-thumb" + (b.id === current ? " active" : "");
+        card.innerHTML = `<img src="${b.src}" alt="${b.label}" /><div class="banner-thumb-label">${b.label}</div>`;
+        card.addEventListener("click", () => {
+          document.getElementById("f-banner-style").value = b.id;
+          render();
+        });
+        wrap.appendChild(card);
+      });
+    }
+
+    function render() {
+      renderTabs();
+      renderBannerTabs();
+      const styleObj = ORDERED_STYLES.find((s) => s.id === activeStyle) || ORDERED_STYLES[0];
+      document.getElementById("preview").innerHTML = styleObj.fn(getFields());
+    }
+
+    async function toDataUri(url) {
+      try {
+        const res = await fetch(url);
+        const blob = await res.blob();
+        return await new Promise((resolve) => {
+          const r = new FileReader();
+          r.onloadend = () => resolve(r.result);
+          r.readAsDataURL(blob);
+        });
+      } catch (e) {
+        return url;
+      }
+    }
+
+    async function getOutlookReadyHtml(rawHtml) {
+      if (IS_HTTPS) return rawHtml;
+      // Localhost/offline fallback: embed images as Base64 so pasting into Outlook works immediately
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(rawHtml, "text/html");
+      const imgs = Array.from(doc.querySelectorAll("img"));
+      await Promise.all(imgs.map(async (img) => {
+        const src = img.getAttribute("src");
+        if (src && !src.startsWith("data:") && !src.startsWith("https://")) {
+          img.setAttribute("src", await toDataUri(src));
+        }
+      }));
+      return doc.body.innerHTML;
+    }
+
+    document.getElementById("btn-copy").addEventListener("click", async () => {
+      const previewEl = document.getElementById("preview");
+      const outHtml = await getOutlookReadyHtml(previewEl.innerHTML);
+      try {
+        if (navigator.clipboard && window.ClipboardItem) {
+          const item = new ClipboardItem({
+            "text/html": new Blob([outHtml], { type: "text/html" }),
+            "text/plain": new Blob([previewEl.innerText], { type: "text/plain" }),
+          });
+          await navigator.clipboard.write([item]);
+          showToast("Copied! Paste directly into Outlook Signatures.");
+          return;
+        }
+      } catch (e) {}
+      const range = document.createRange();
+      range.selectNodeContents(previewEl);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      document.execCommand("copy");
+      sel.removeAllRanges();
+      showToast("Copied! Paste directly into Outlook Signatures.");
+    });
+
+    document.getElementById("btn-download").addEventListener("click", async () => {
+      const styleObj = ORDERED_STYLES.find((s) => s.id === activeStyle) || ORDERED_STYLES[0];
+      const sig = await getOutlookReadyHtml(styleObj.fn(getFields()));
+      const fullDoc = `<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="UTF-8" />
+  <title>Activants Email Signature</title>
+</head>
+<body style="margin:0;padding:18px;background-color:#ffffff;">
+${sig}
+</body>
+</html>`;
+      const blob = new Blob([fullDoc], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      const slug = (document.getElementById("f-name").value.trim() || "activants").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      a.download = `outlook-signature-${slug}-${activeStyle}.html`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Downloaded HTML file!");
+    });
+
+    document.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", render));
+    document.querySelectorAll("input[type=checkbox], select").forEach((el) => el.addEventListener("change", render));
+    render();
+  </script>
+</body>
+</html>
