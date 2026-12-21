@@ -149,10 +149,8 @@
   
     .banner-gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-      gap: 8px;
-      max-height: 228px;
-      overflow-y: auto;
+      grid-template-columns: repeat(2, minmax(180px, 240px));
+      gap: 10px;
       padding: 4px 2px 6px;
       margin-bottom: 14px;
     }
@@ -250,23 +248,8 @@
         <div class="field">
           <label for="f-banner-style">Banner Style</label>
           <select id="f-banner-style">
-            <option value="t01">1. Violet Cyber Glow</option>
-            <option value="t02">2. Royal Plum Frame</option>
-            <option value="t03">3. Orchid &amp; Coral Silk</option>
-            <option value="t04">4. Activants Glass Facets</option>
-            <option value="t05">5. Soft Lilac Organic</option>
-            <option value="t06" selected>6. Activants Bauhaus Pop</option>
-            <option value="t07">7. Obsidian &amp; Violet VIP</option>
-            <option value="t08">8. Lavender Mist Waves</option>
-            <option value="t09">9. Activants Glass Bento</option>
-            <option value="t10">10. Velvet Orchid Pulse</option>
-            <option value="spectrum">11. Spectrum Ribbons</option>
-            <option value="color-modern">12. Colorful Geometric</option>
-            <option value="aurora">13. Luminous Aurora Mesh</option>
-            <option value="grid">14. Modern Tech Grid</option>
-            <option value="minimal">15. Deep Purple Minimal</option>
-            <option value="light">16. Light Lilac Minimal</option>
-            <option value="classic">17. Original Colorful</option>
+            <option value="t06" selected>Activants Bauhaus Pop</option>
+            <option value="spectrum">Spectrum Ribbons</option>
           </select>
         </div>
         <div class="checkbox-row">
@@ -286,7 +269,7 @@
       <div class="card">
         <h2>Design Style &amp; Live Outlook Preview</h2>
         <div class="style-tabs" id="style-tabs"></div>
-        <div style="font-size: 11px; font-weight: 700; color: #7e7491; text-transform: uppercase; letter-spacing: 0.7px; margin: 4px 0 7px;">Banner Templates (17 Designs — Click Any Template)</div>
+        <div style="font-size: 11px; font-weight: 700; color: #7e7491; text-transform: uppercase; letter-spacing: 0.7px; margin: 4px 0 7px;">Banner Templates (2 Approved Designs)</div>
         <div class="banner-gallery" id="banner-tabs"></div>
 
         <div class="actions">
@@ -947,8 +930,8 @@
       { id: "classic", label: "Refreshed Classic", badge: "", desc: "Updated 3-column layout refreshed with new logos & palette", fn: buildClassic },
     ];
 
-    // Put Modern Minimalist first in tab order while keeping all 7 options available
-    const ORDERED_IDS = ["minimalist", "bold-header", "ultra-compact", "lilac-studio", "executive", "showcase", "classic"];
+    // Show only the 2 selected design styles (other styles kept hidden in code)
+    const ORDERED_IDS = ["ultra-compact", "lilac-studio"];
     const ORDERED_STYLES = ORDERED_IDS.map((id) => STYLES.find((s) => s.id === id)).filter(Boolean);
 
     function getFields() {
@@ -993,24 +976,10 @@
       });
     }
 
+    // Show only the 2 selected banner templates (other templates kept hidden in assets/code)
     const BANNER_CHOICES = [
-      { id: "t01", label: "Violet Cyber Glow", src: ASSETS.t01 },
-      { id: "t02", label: "Royal Plum Frame", src: ASSETS.t02 },
-      { id: "t03", label: "Orchid & Coral Silk", src: ASSETS.t03 },
-      { id: "t04", label: "Activants Glass Facets", src: ASSETS.t04 },
-      { id: "t05", label: "Soft Lilac Organic", src: ASSETS.t05 },
       { id: "t06", label: "Activants Bauhaus Pop", src: ASSETS.t06 },
-      { id: "t07", label: "Obsidian & Violet VIP", src: ASSETS.t07 },
-      { id: "t08", label: "Lavender Mist Waves", src: ASSETS.t08 },
-      { id: "t09", label: "Activants Glass Bento", src: ASSETS.t09 },
-      { id: "t10", label: "Velvet Orchid Pulse", src: ASSETS.t10 },
       { id: "spectrum", label: "Spectrum Ribbons", src: ASSETS.bannerSpectrum },
-      { id: "color-modern", label: "Colorful Geometric", src: ASSETS.bannerColorModern },
-      { id: "aurora", label: "Aurora Mesh", src: ASSETS.bannerAurora },
-      { id: "grid", label: "Modern Tech Grid", src: ASSETS.bannerGrid },
-      { id: "minimal", label: "Deep Purple Minimal", src: ASSETS.bannerMinimal },
-      { id: "light", label: "Light Lilac Minimal", src: ASSETS.bannerLight },
-      { id: "classic", label: "Original Colorful", src: ASSETS.bannerClassic },
     ];
 
     function renderBannerTabs() {
