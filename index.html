@@ -250,12 +250,12 @@
         <div class="field">
           <label for="f-banner-style">Banner Style</label>
           <select id="f-banner-style">
-            <option value="t01" selected>1. Violet Cyber Glow</option>
+            <option value="t01">1. Violet Cyber Glow</option>
             <option value="t02">2. Royal Plum Frame</option>
             <option value="t03">3. Orchid &amp; Coral Silk</option>
             <option value="t04">4. Activants Glass Facets</option>
             <option value="t05">5. Soft Lilac Organic</option>
-            <option value="t06">6. Activants Bauhaus Pop</option>
+            <option value="t06" selected>6. Activants Bauhaus Pop</option>
             <option value="t07">7. Obsidian &amp; Violet VIP</option>
             <option value="t08">8. Lavender Mist Waves</option>
             <option value="t09">9. Activants Glass Bento</option>
@@ -310,6 +310,7 @@
   <script>
     const REL_ASSETS = {
   "email": "assets/icon-email.png",
+  "mobile": "assets/icon-mobile.png",
   "phone": "assets/icon-phone.png",
   "linkedin": "assets/icon-linkedin.png",
   "linkedinPurple": "assets/icon-linkedin-purple.png",
@@ -343,7 +344,7 @@
     for (const [k, v] of Object.entries(REL_ASSETS)) {
       ASSETS[k] = IS_HTTPS ? new URL(v, window.location.href).href : v;
     }
-    let activeStyle = "minimalist";
+    let activeStyle = "ultra-compact";
 
     function esc(s) {
       return String(s || "")
@@ -445,7 +446,7 @@
                             <td valign="middle" style="padding: 2.5px 0 2.5px 6px; font-size: 12px; color: #2E293A;"><a href="mailto:${f.email}" style="color: #2E293A; text-decoration: none;">${f.email}</a></td>
                           </tr>
                           <tr>
-                            <td width="19" valign="middle" style="padding: 2.5px 0;"><img src="${ASSETS.phone}" alt="Phone" width="13" height="13" style="display: block; border: 0;" /></td>
+                            <td width="19" valign="middle" style="padding: 2.5px 0;"><img src="${ASSETS.mobile}" alt="Mobile" width="13" height="13" style="display: block; border: 0;" /></td>
                             <td valign="middle" style="padding: 2.5px 0 2.5px 6px; font-size: 12px; color: #2E293A;"><a href="${telHref(f.phone)}" style="color: #2E293A; text-decoration: none;">${f.phone}</a></td>
                           </tr>
                           ${liLinks}
@@ -501,7 +502,7 @@
       </table>`;
     }
 
-    // NEW OPTION 2: Ultra-Compact Editorial (Minimalist Single-Strip for Clean Threads)
+    // DESIGN #3: Ultra-Compact Editorial (Amended per team feedback)
     function buildUltraCompact(f) {
       const signoff = f.showSignoff ? `<tr><td style="padding-bottom: 12px; font-size: 13.5px; color: #1A1721;">Thank you!</td></tr>` : "";
       return `<table cellpadding="0" cellspacing="0" border="0" width="650" style="width: 650px; max-width: 650px; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-family: Calibri, &apos;Segoe UI&apos;, Arial, Helvetica, sans-serif; background-color: #ffffff;">
@@ -510,53 +511,25 @@
           <td>
             <table cellpadding="0" cellspacing="0" border="0" width="650" style="width: 650px; border-collapse: collapse;">
               <tr>
-                <!-- Left Compact Brand Emblem -->
-                <td width="72" valign="middle" align="left" style="width: 72px; padding: 2px 16px 2px 0; border-right: 2px solid #673091; vertical-align: middle;">
-                  <a href="https://activants.com" target="_blank" style="text-decoration: none;">
-                    <img src="${ASSETS.activantsIcon}" alt="Activants" width="52" height="44" style="display: block; border: 0;" />
-                  </a>
-                </td>
-                <!-- Right Ultra-Clean Compact Lines -->
-                <td valign="middle" style="padding: 2px 0 2px 18px; vertical-align: middle;">
+                <!-- Left Ultra-Clean Compact Contact Lines -->
+                <td valign="middle" width="496" style="width: 496px; padding: 2px 18px 2px 0; vertical-align: middle;">
                   <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
-                    <!-- Line 1: Name + Role + AgileAP mark -->
+                    <!-- Line 1: Name + Role -->
                     <tr>
-                      <td valign="middle" style="padding-bottom: 5px;">
-                        <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
-                          <tr>
-                            <td valign="middle" style="font-family: Calibri, &apos;Segoe UI&apos;, Arial, Helvetica, sans-serif;">
-                              <span style="font-size: 17px; font-weight: bold; color: #1A1721; letter-spacing: -0.2px;">${f.name}</span>
-                              <span style="color: #CFC4E0; padding: 0 8px; font-size: 13px;">|</span>
-                              <span style="font-size: 12.5px; font-weight: 600; color: #673091;">${f.title}</span>
-                            </td>
-                            <td valign="middle" align="right" width="56" style="width: 56px; text-align: right;">
-                              <table cellpadding="0" cellspacing="0" border="0" align="right" style="border-collapse: collapse;">
-                                <tr>
-                                  <td valign="middle" style="padding-right: 7px;">
-                                    <a href="${f.li2Url || "https://www.linkedin.com/company/agileap-finance-automation/"}" target="_blank" style="text-decoration: none;">
-                                      <img src="${ASSETS.agileap}" alt="AgileAP" width="23" height="23" style="display: block; border: 0;" />
-                                    </a>
-                                  </td>
-                                  <td valign="middle">
-                                    <a href="${f.li3Url || "https://www.linkedin.com/company/kanta-ai/"}" target="_blank" style="text-decoration: none;">
-                                      <img src="${ASSETS.partnerK}" alt="Kanta" width="19" height="19" style="display: block; border: 0;" />
-                                    </a>
-                                  </td>
-                                </tr>
-                              </table>
-                            </td>
-                          </tr>
-                        </table>
+                      <td valign="middle" style="padding-bottom: 6px; font-family: Calibri, &apos;Segoe UI&apos;, Arial, Helvetica, sans-serif;">
+                        <span style="font-size: 17px; font-weight: bold; color: #1A1721; letter-spacing: -0.2px;">${f.name}</span>
+                        <span style="color: #CFC4E0; padding: 0 8px; font-size: 13px;">|</span>
+                        <span style="font-size: 12.5px; font-weight: 600; color: #673091;">${f.title}</span>
                       </td>
                     </tr>
-                    <!-- Line 2: Direct Email, Mobile & LinkedIn -->
+                    <!-- Line 2: Direct Email, Mobile Smartphone & LinkedIn -->
                     <tr>
                       <td style="padding-bottom: 7px;">
                         <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
                           <tr>
                             <td valign="middle" style="padding-right: 5px;"><img src="${ASSETS.email}" alt="Email" width="12" height="12" style="display: block; border: 0;" /></td>
                             <td valign="middle" style="padding-right: 12px; font-size: 11.5px; white-space: nowrap;"><a href="mailto:${f.email}" style="color: #3D3849; text-decoration: none;">${f.email}</a></td>
-                            <td valign="middle" style="padding-right: 5px;"><img src="${ASSETS.phone}" alt="Phone" width="12" height="12" style="display: block; border: 0;" /></td>
+                            <td valign="middle" style="padding-right: 4px;"><img src="${ASSETS.mobile}" alt="Mobile" width="12" height="12" style="display: block; border: 0;" /></td>
                             <td valign="middle" style="padding-right: 12px; font-size: 11.5px; white-space: nowrap;"><a href="${telHref(f.phone)}" style="color: #3D3849; text-decoration: none;">${f.phone}</a></td>
                             ${(f.li1Label || f.li2Label || f.li3Label) ? `<td valign="middle" style="padding-right: 5px;"><img src="${ASSETS.linkedinPurple}" alt="LinkedIn" width="12" height="12" style="display: block; border: 0;" /></td>
                             <td valign="middle" style="font-size: 11.5px; white-space: nowrap;">
@@ -566,10 +539,47 @@
                         </table>
                       </td>
                     </tr>
-                    <!-- Line 3: Quiet Company Meta Bar -->
+                    <!-- Line 3: Address & Office Phone (Activants text & activants.com removed) -->
                     <tr>
-                      <td style="padding-top: 7px; border-top: 1px solid #EFEAF6; font-size: 11px; line-height: 15px; color: #7C758A;">
-                        <strong style="color: #673091; font-weight: 600;">Activants</strong> &nbsp;&middot;&nbsp; 24 Sin Ming Lane #08-105, Midview City, Singapore 573970 &nbsp;&middot;&nbsp; <a href="https://activants.com" target="_blank" style="color: #673091; text-decoration: none;">activants.com</a> &nbsp;&middot;&nbsp; <a href="tel:+6566847044" style="color: #7C758A; text-decoration: none;">(65) 6684 7044</a>
+                      <td style="padding-top: 7px; border-top: 1px solid #EFEAF6;">
+                        <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+                          <tr>
+                            <td valign="middle" style="padding-right: 5px;"><img src="${ASSETS.location}" alt="Address" width="12" height="12" style="display: block; border: 0;" /></td>
+                            <td valign="middle" style="padding-right: 12px; font-size: 11px; line-height: 15px; color: #7C758A; white-space: nowrap;">24 Sin Ming Lane #08-105, Midview City, Singapore 573970</td>
+                            <td valign="middle" style="padding-right: 4px;"><img src="${ASSETS.phone}" alt="Office" width="12" height="12" style="display: block; border: 0;" /></td>
+                            <td valign="middle" style="font-size: 11px; line-height: 15px; color: #7C758A; white-space: nowrap;"><a href="tel:+6566847044" style="color: #7C758A; text-decoration: none;">(65) 6684 7044</a></td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+                <!-- Right Brand Logos Column: AgileAP & Kanta on top, Activants Wordmark below -->
+                <td valign="middle" align="right" width="154" style="width: 154px; padding: 2px 0 2px 16px; border-left: 1px solid #EFEAF6; text-align: right; vertical-align: middle;">
+                  <table cellpadding="0" cellspacing="0" border="0" align="right" style="border-collapse: collapse;">
+                    <tr>
+                      <td align="right" style="padding-bottom: 9px; text-align: right;">
+                        <table cellpadding="0" cellspacing="0" border="0" align="right" style="border-collapse: collapse;">
+                          <tr>
+                            <td valign="middle" style="padding-right: 8px;">
+                              <a href="${f.li2Url || "https://www.linkedin.com/company/agileap-finance-automation/"}" target="_blank" style="text-decoration: none;">
+                                <img src="${ASSETS.agileap}" alt="AgileAP" width="25" height="25" style="display: block; border: 0;" />
+                              </a>
+                            </td>
+                            <td valign="middle">
+                              <a href="${f.li3Url || "https://www.linkedin.com/company/kanta-ai/"}" target="_blank" style="text-decoration: none;">
+                                <img src="${ASSETS.partnerK}" alt="Kanta" width="21" height="20" style="display: block; border: 0;" />
+                              </a>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align="right" style="text-align: right;">
+                        <a href="https://activants.com" target="_blank" style="text-decoration: none;">
+                          <img src="${ASSETS.activantsFull}" alt="Activants" width="124" height="21" style="display: block; margin-left: auto; border: 0;" />
+                        </a>
                       </td>
                     </tr>
                   </table>
@@ -583,7 +593,7 @@
       </table>`;
     }
 
-    // NEW OPTION 3: Soft Lilac Studio Card (Warm Monochrome Activants Editorial Card)
+    // DESIGN #4: Soft Lilac Studio Card (Amended per team feedback)
     function buildLilacStudio(f) {
       const signoff = f.showSignoff ? `<tr><td style="padding-bottom: 14px; font-size: 13.5px; color: #1A1721;">Thank you!</td></tr>` : "";
       return `<table cellpadding="0" cellspacing="0" border="0" width="650" style="width: 650px; max-width: 650px; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-family: Calibri, &apos;Segoe UI&apos;, Arial, Helvetica, sans-serif; background-color: #ffffff;">
@@ -592,23 +602,18 @@
           <td bgcolor="#FAF7FE" style="background-color: #FAF7FE; border: 1px solid #EAE1F5; padding: 20px 24px;">
             <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
               <tr>
-                <!-- Left Brand Column -->
-                <td valign="top" width="182" style="width: 182px; padding-right: 22px; border-right: 1px solid #E5DAEE; vertical-align: top;">
+                <!-- Left Brand Column (Tagline removed) -->
+                <td valign="middle" width="182" style="width: 182px; padding-right: 22px; border-right: 1px solid #E5DAEE; vertical-align: middle;">
                   <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
                     <tr>
-                      <td style="padding-bottom: 8px;">
+                      <td style="padding-bottom: 14px;">
                         <a href="https://activants.com" target="_blank" style="text-decoration: none;">
                           <img src="${ASSETS.activantsFull}" alt="Activants" width="142" height="24" style="display: block; border: 0;" />
                         </a>
                       </td>
                     </tr>
                     <tr>
-                      <td style="padding-bottom: 12px; font-size: 10.5px; line-height: 15px; color: #8A7A9E;">
-                        AI-Driven Innovation,<br />Tailored For You
-                      </td>
-                    </tr>
-                    <tr>
-                      <td style="padding-bottom: 10px;">
+                      <td style="padding-bottom: 12px;">
                         <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
                           <tr>
                             <td valign="middle" style="padding-right: 10px;">
@@ -637,14 +642,14 @@
                     </tr>
                   </table>
                 </td>
-                <!-- Right Sender & Office Details -->
-                <td valign="top" style="padding-left: 24px; vertical-align: top;">
+                <!-- Right Sender & Office Details (Designation text flush-aligned with first letter of Name; pill extends 10px left) -->
+                <td valign="top" style="padding-left: 14px; vertical-align: top;">
                   <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
                     <tr>
-                      <td style="padding-bottom: 5px; font-size: 20px; line-height: 24px; font-weight: bold; color: #1A1721; letter-spacing: -0.2px;">${f.name}</td>
+                      <td style="padding-left: 10px; padding-bottom: 5px; font-size: 20px; line-height: 24px; font-weight: bold; color: #1A1721; letter-spacing: -0.2px;">${f.name}</td>
                     </tr>
                     <tr>
-                      <td style="padding-bottom: 13px;">
+                      <td style="padding-left: 0; padding-bottom: 13px;">
                         <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
                           <tr>
                             <td bgcolor="#EFE7F9" style="background-color: #EFE7F9; padding: 3px 10px; font-size: 11.5px; font-weight: 600; color: #673091; letter-spacing: 0.1px;">${f.title}</td>
@@ -653,32 +658,33 @@
                       </td>
                     </tr>
                     <tr>
-                      <td style="padding-bottom: 6px;">
+                      <td style="padding-left: 10px; padding-bottom: 6px;">
                         <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
                           <tr>
                             <td width="18" valign="middle"><img src="${ASSETS.email}" alt="Email" width="13" height="13" style="display: block; border: 0;" /></td>
                             <td valign="middle" style="padding: 0 14px 0 5px; font-size: 12px; white-space: nowrap;"><a href="mailto:${f.email}" style="color: #2E293A; text-decoration: none;">${f.email}</a></td>
-                            <td width="18" valign="middle"><img src="${ASSETS.phone}" alt="Mobile" width="13" height="13" style="display: block; border: 0;" /></td>
+                            <td width="18" valign="middle"><img src="${ASSETS.mobile}" alt="Mobile" width="13" height="13" style="display: block; border: 0;" /></td>
                             <td valign="middle" style="padding-left: 5px; font-size: 12px; white-space: nowrap;"><a href="${telHref(f.phone)}" style="color: #2E293A; text-decoration: none;">${f.phone}</a></td>
                           </tr>
                         </table>
                       </td>
                     </tr>
                     <tr>
-                      <td style="padding-bottom: 6px;">
+                      <td style="padding-left: 10px; padding-bottom: 6px;">
                         <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
                           <tr>
-                            <td width="18" valign="middle"><img src="${ASSETS.globe}" alt="Website" width="13" height="13" style="display: block; border: 0;" /></td>
-                            <td valign="middle" style="padding: 0 14px 0 5px; font-size: 11.5px; white-space: nowrap;"><a href="https://activants.com" target="_blank" style="color: #673091; text-decoration: none;">activants.com</a></td>
-                            <td width="18" valign="middle"><img src="${ASSETS.email}" alt="Info" width="13" height="13" style="display: block; border: 0;" /></td>
-                            <td valign="middle" style="padding: 0 14px 0 5px; font-size: 11.5px; white-space: nowrap;"><a href="mailto:info@activants.com" style="color: #673091; text-decoration: none;">info@activants.com</a></td>
-                            <td valign="middle" style="font-size: 11.5px; color: #675E78; white-space: nowrap;"><a href="tel:+6566847044" style="color: #675E78; text-decoration: none;">(65) 6684 7044</a></td>
+                            <td width="17" valign="middle"><img src="${ASSETS.globe}" alt="Website" width="13" height="13" style="display: block; border: 0;" /></td>
+                            <td valign="middle" style="padding: 0 11px 0 4px; font-size: 11.5px; white-space: nowrap;"><a href="https://activants.com" target="_blank" style="color: #673091; text-decoration: none;">activants.com</a></td>
+                            <td width="17" valign="middle"><img src="${ASSETS.email}" alt="Info" width="13" height="13" style="display: block; border: 0;" /></td>
+                            <td valign="middle" style="padding: 0 11px 0 4px; font-size: 11.5px; white-space: nowrap;"><a href="mailto:info@activants.com" style="color: #673091; text-decoration: none;">info@activants.com</a></td>
+                            <td width="17" valign="middle"><img src="${ASSETS.phone}" alt="Office" width="13" height="13" style="display: block; border: 0;" /></td>
+                            <td valign="middle" style="padding-left: 4px; font-size: 11.5px; color: #675E78; white-space: nowrap;"><a href="tel:+6566847044" style="color: #675E78; text-decoration: none;">(65) 6684 7044</a></td>
                           </tr>
                         </table>
                       </td>
                     </tr>
                     <tr>
-                      <td>
+                      <td style="padding-left: 10px;">
                         <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
                           <tr>
                             <td width="18" valign="middle"><img src="${ASSETS.location}" alt="Address" width="13" height="13" style="display: block; border: 0;" /></td>
@@ -749,7 +755,7 @@
                 <td valign="top" width="255" style="width: 255px; padding-right: 24px;">
                   <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
                     <tr><td width="19" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.email}" alt="Email" width="13" height="13" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 6px; font-size: 12px; color: #3D3849;"><a href="mailto:${f.email}" style="color: #3D3849; text-decoration: none;">${f.email}</a></td></tr>
-                    <tr><td width="19" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.phone}" alt="Mobile" width="13" height="13" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 6px; font-size: 12px; color: #3D3849;"><a href="${telHref(f.phone)}" style="color: #3D3849; text-decoration: none;">${f.phone}</a></td></tr>
+                    <tr><td width="19" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.mobile}" alt="Mobile" width="13" height="13" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 6px; font-size: 12px; color: #3D3849;"><a href="${telHref(f.phone)}" style="color: #3D3849; text-decoration: none;">${f.phone}</a></td></tr>
                     ${liCell}
                   </table>
                 </td>
@@ -800,7 +806,7 @@
                     <tr><td style="padding-bottom: 11px;"><table cellpadding="0" cellspacing="0" border="0" width="32" style="width: 32px; border-collapse: collapse;"><tr><td height="2" bgcolor="#9959A4" style="height: 2px; background-color: #9959A4; font-size: 1px; line-height: 2px;">&nbsp;</td></tr></table></td></tr>
                     <tr><td><table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
                       <tr><td width="20" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.email}" alt="Email" width="14" height="14" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 6px; font-size: 12px; color: #3D3849;"><a href="mailto:${f.email}" style="color: #3D3849; text-decoration: none;">${f.email}</a></td></tr>
-                      <tr><td width="20" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.phone}" alt="Mobile" width="14" height="14" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 6px; font-size: 12px; color: #3D3849;"><a href="${telHref(f.phone)}" style="color: #3D3849; text-decoration: none;">${f.phone}</a></td></tr>
+                      <tr><td width="20" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.mobile}" alt="Mobile" width="14" height="14" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 6px; font-size: 12px; color: #3D3849;"><a href="${telHref(f.phone)}" style="color: #3D3849; text-decoration: none;">${f.phone}</a></td></tr>
                     </table></td></tr>
                     <tr><td style="padding-top: 9px;">${liHtml}</td></tr>
                   </table>
@@ -868,7 +874,7 @@
               <tr><td style="padding-top: 10px;"><table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;"><tr>
                 <td valign="top" width="235" style="width: 235px; padding-right: 14px;"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
                   <tr><td width="19" valign="middle" style="padding: 2.5px 0;"><img src="${ASSETS.email}" alt="Email" width="14" height="14" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 2.5px 0 2.5px 5px; font-size: 12px;"><a href="mailto:${f.email}" style="color: #3D3849; text-decoration: none;">${f.email}</a></td></tr>
-                  <tr><td width="19" valign="middle" style="padding: 2.5px 0;"><img src="${ASSETS.phone}" alt="Phone" width="14" height="14" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 2.5px 0 2.5px 5px; font-size: 12px;"><a href="${telHref(f.phone)}" style="color: #3D3849; text-decoration: none;">${f.phone}</a></td></tr>
+                  <tr><td width="19" valign="middle" style="padding: 2.5px 0;"><img src="${ASSETS.mobile}" alt="Mobile" width="14" height="14" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 2.5px 0 2.5px 5px; font-size: 12px;"><a href="${telHref(f.phone)}" style="color: #3D3849; text-decoration: none;">${f.phone}</a></td></tr>
                   <tr><td colspan="2" style="padding-top: 6px;"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;"><tr>
                     ${(f.li1Label || f.li2Label || f.li3Label) ? `<td valign="middle" style="padding-right: 5px;"><img src="${ASSETS.linkedinPurple}" alt="LinkedIn" width="13" height="13" style="display: block; border: 0;" /></td><td valign="middle" style="font-size: 11px; white-space: nowrap;">${renderLinkedinLinks(f, "#CFC5DF", 4)}</td>` : ""}
                   </tr></table></td></tr>
@@ -898,7 +904,7 @@
               <tr><td style="font-size: 12.5px; line-height: 17px; color: #5C566A; padding-bottom: 12px;">${f.title}</td></tr>
               <tr><td><table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
                 <tr><td width="22" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.email}" alt="Email" width="15" height="15" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 5px; font-size: 11.5px;"><a href="mailto:${f.email}" style="color: #3D3849; text-decoration: none;">${f.email}</a></td></tr>
-                <tr><td width="22" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.phone}" alt="Phone" width="15" height="15" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 5px; font-size: 11.5px;"><a href="${telHref(f.phone)}" style="color: #3D3849; text-decoration: none;">${f.phone}</a></td></tr>
+                <tr><td width="22" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.mobile}" alt="Mobile" width="15" height="15" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 5px; font-size: 11.5px;"><a href="${telHref(f.phone)}" style="color: #3D3849; text-decoration: none;">${f.phone}</a></td></tr>
                 ${f.li1Label ? `<tr><td width="22" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.linkedin}" alt="LinkedIn" width="15" height="15" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 5px; font-size: 11.5px;"><a href="${f.li1Url}" target="_blank" style="color: #673091; text-decoration: underline;">linkedin/${f.li1Label}</a></td></tr>` : ""}
                 ${f.li2Label ? `<tr><td width="22" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.linkedin}" alt="LinkedIn" width="15" height="15" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 5px; font-size: 11.5px;"><a href="${f.li2Url}" target="_blank" style="color: #673091; text-decoration: underline;">linkedin/${f.li2Label}</a></td></tr>` : ""}
                 ${f.li3Label ? `<tr><td width="22" valign="middle" style="padding: 3px 0;"><img src="${ASSETS.linkedin}" alt="LinkedIn" width="15" height="15" style="display: block; border: 0;" /></td><td valign="middle" style="padding: 3px 0 3px 5px; font-size: 11.5px;"><a href="${f.li3Url}" target="_blank" style="color: #673091; text-decoration: underline;">linkedin/${f.li3Label}</a></td></tr>` : ""}
